@@ -159,8 +159,8 @@ export * from './LiquidGlass';
 export function ClinicalDisclaimerBanner({ lang = 'en', className }: { lang?: 'en' | 'ta'; className?: string }) {
   const text =
     lang === 'ta'
-      ? 'கல்வி வழிகாட்டி மட்டுமே: டென்டல்விஸ் தளத்தில் உள்ள தகவல்கள் நோயாளிகளுக்கும் பல் மருத்துவ நிபுணர்களுக்கும் இடையேயான கலந்துரையாடலை எளிதாக்குவதற்காக மட்டுமே உருவாக்கப்பட்டுள்ளது. இது மருத்துவப் பரிசோதனை அல்லது சிகிச்சை பரிந்துரை அல்ல.'
-      : 'Educational Visual Guide Only: The information provided on DentalVis is designed to facilitate informed discussions between patients and certified dental professionals. It does not constitute medical diagnosis, clinical treatment advice, or formal care recommendations.';
+      ? 'எளிய கல்வி வழிகாட்டி மட்டுமே: DentalVis தளத்தில் உள்ள தகவல்கள் பல் சிகிச்சையை எளிமையாகப் புரிந்துகொண்டு உங்கள் மருத்துவரிடம் தெளிவாகக் கேட்பதற்காக மட்டுமே. இது நேரடிப் பரிசோதனைக்கோ மருத்துவ ஆலோசனைக்கோ மாற்றாகாது; ஒவ்வொருவருக்கும் சிகிச்சையும் குணமாகும் காலமும் மாறுபடலாம்.'
+      : 'Plain-Language Learning Guide Only: DentalVis is built to help patients and families understand treatments and prepare questions for a dentist. It does not diagnose conditions or replace an in-person dental exam, and individual comfort and healing times vary.';
 
   return (
     <div

@@ -5,12 +5,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Container, Badge, ClinicalDisclaimerBanner, LiquidGlassSurface } from '@dentalvis/ui';
 import { ProcedureDetail } from '@dentalvis/common';
-import { CheckCircle2, Clock, ShieldCheck, HeartPulse, Sparkles, HelpCircle, ArrowLeft } from 'lucide-react';
+import { CheckCircle2, Clock, ShieldCheck, HeartPulse, Sparkles, HelpCircle, ArrowLeft, AlertTriangle, Ban } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { YouTubeClickToLoadPlayer } from '@/components/YouTubeClickToLoadPlayer';
 import { ProcedureCard } from '@/components/ProcedureCard';
 import { ProcedureAnatomy3D } from '@/components/3d';
 import { getProcedureImageSrc } from '@/lib/mediaAssets';
+import { getPatientGuideForProcedure } from '@/lib/patientGuides';
 import {
   formatTamilDisplayText,
   getLocalizedAnesthesiaType,
@@ -39,6 +40,7 @@ export default function ProcedureDetailClientView({
   );
   const anesthesiaLabel = getLocalizedAnesthesiaType(procedure.anesthesiaType, isTamil);
   const coverImageSrc = getProcedureImageSrc(procedure.slug);
+  const guide = getPatientGuideForProcedure(procedure);
 
   // Curated clinical step breakdowns per procedure
   const getSteps = () => {
@@ -49,29 +51,29 @@ export default function ProcedureDetailClientView({
             num: 1,
             titleEn: 'Comfort Preparation & Numbing',
             titleTa: 'வலி நிவாரணம் & மரத்துப்போகச் செய்தல்',
-            descEn: 'A localized anesthetic is applied gently around the affected tooth to ensure you feel entirely relaxed and pain-free.',
-            descTa: 'சிகிச்சை முழுவதும் நீங்கள் எந்த வலியும் இன்றி நிம்மதியாக இருக்க பல்லின் சுற்றிலும் மென்மையான மயக்க மருந்து இடப்படுகிறது.',
+            descEn: 'Your dentist gently numbs the tooth and nearby gum with numbing medicine so you can stay comfortable during care.',
+            descTa: 'சிகிச்சையின்போது நீங்கள் வசதியாக இருக்க பல்லையும் அருகிலுள்ள ஈறையும் மென்மையாக மரத்துப்போகச் செய்ய மயக்க மருந்து இடப்படுகிறது.',
           },
           {
             num: 2,
-            titleEn: 'Cleaning Infected Pulp & Microscopic Disinfection',
+            titleEn: 'Removing Sore Nerve Tissue & Cleaning Inside',
             titleTa: 'தொற்று நரம்பை அகற்றுதல் & கிருமிநாசினி சுத்தம்',
-            descEn: 'The doctor creates a tiny access point in the crown, gently removes the inflamed pulp from each canal, and disinfects the inner chamber.',
+            descEn: 'A tiny opening is made in the top of the tooth so the dentist can gently remove the infected soft tissue and clean inside each root space.',
             descTa: 'பல்லின் மேல் பகுதியில் சிறிய துவாரம் மூலம், கால்வாய்களில் உள்ள தொற்று நரம்புகள் மெதுவாக அகற்றப்பட்டு சுத்தப்படுத்தப்படுகிறது.',
           },
           {
             num: 3,
-            titleEn: 'Biocompatible Canal Sealing (Gutta-Percha)',
-            titleTa: 'கால்வாய் அடைத்தல் (Gutta-Percha)',
-            descEn: 'Each sterile canal is filled with an elastic, natural biocompatible material called gutta-percha and adhesive cement to prevent future bacterial entry.',
-            descTa: 'சுத்தம் செய்யப்பட்ட கால்வாய்கள் குட்டா-பெர்க்கா எனும் இயற்கை மருத்துவப் பொருள் கொண்டு நிரந்தரமாக சீல் செய்யப்படுகிறது.',
+            titleEn: 'Sealing the Cleaned Root Spaces',
+            titleTa: 'சுத்தம் செய்யப்பட்ட வேர்களை மூடுதல்',
+            descEn: 'Each cleaned root channel is gently filled and sealed with a safe, rubber-like medical material (gutta-percha) so bacteria cannot get back inside.',
+            descTa: 'சுத்தம் செய்யப்பட்ட வேர்ப் பாதைகள் பாதுகாப்பான ரப்பர் போன்ற மருத்துவப் பொருளால் (Gutta-Percha) இறுக்கமாக மூடப்பட்டு மீண்டும் கிருமிகள் வராமல் தடுக்கப்படுகிறது.',
           },
           {
             num: 4,
-            titleEn: 'Crown Restoration for Chewing Strength',
-            titleTa: 'பல் தொப்பி (Crown) பொருத்துதல்',
-            descEn: 'A custom ceramic or zirconia crown is placed over the tooth to restore full biting strength and prevent fracture.',
-            descTa: 'பல் மீண்டும் உறுதியாக மெல்லும் திறனைப் பெறவும் விரிசல் ஏற்படாமல் பாதுகாக்கவும் மேல் பகுதியில் தொப்பி பொருத்தப்படுகிறது.',
+            titleEn: 'Protective Filling or Tooth Cap (Crown)',
+            titleTa: 'பாதுகாப்பு அடைப்பு அல்லது பல் தொப்பி (Crown)',
+            descEn: 'A tooth-colored filling closes the opening, and a custom protective tooth cap (crown) is often recommended afterward so your back tooth stays strong while chewing.',
+            descTa: 'பல்லின் திறப்பு நிரப்பப்பட்ட பின், கடிக்கும்போது பல் உடையாமல் உறுதியாக இருக்கப் பாதுகாப்பான பல் தொப்பி (கிரவுன்) பொருத்தப் பரிந்துரைக்கப்படலாம்.',
           },
         ];
 
@@ -104,16 +106,16 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Periodontal Pocket Measurement & Topical Numbing',
+            titleEn: 'Checking Gum Pockets & Gentle Numbing',
             titleTa: 'ஈறு ஆழம் அளவீடு & மரத்துப்போகச் செய்தல்',
-            descEn: 'A periodontal probe checks pocket depths around the teeth, and a soothing numbing gel is applied along the gumline.',
+            descEn: 'The dentist gently measures any small gaps between your teeth and gums and puts numbing gel along the gumline to keep you comfortable.',
             descTa: 'ஈறு பைகளின் ஆழம் அளவிடப்பட்டு, நோயாளிக்கு உறுத்தல் ஏற்படாத வண்ணம் மென்மையான ஜெல் பூசப்படுகிறது.',
           },
           {
             num: 2,
             titleEn: 'Ultrasonic Calculus & Plaque Removal',
             titleTa: 'அல்ட்ராசோனிக் முறை மூலம் காரை நீக்குதல்',
-            descEn: 'An ultrasonic cavitron tip vibrates at micro-frequencies with cool water to dislodge hardened tartar above and below the gumline.',
+            descEn: 'A gentle buzzing water-spray tip uses cool water vibrations to loosen hardened buildup (tartar) above and below your gumline.',
             descTa: 'நீரினால் குளிர்ந்த அல்ட்ராசோனிக் கருவி ஈறுகளுக்கு அடியில் படிந்துள்ள கடினமான காரையை எளிதாக உடைத்து நீக்குகிறது.',
           },
           {
@@ -143,9 +145,9 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 3,
-            titleEn: 'Natural Osseointegration Healing Period',
-            titleTa: 'எலும்புடன் ஒருங்கிணைதல் (Osseointegration)',
-            descEn: 'Over 8-12 weeks, living bone cells naturally fuse with the titanium surface to create an immovable foundation.',
+            titleEn: 'Time for Jawbone to Bond Around the Post',
+            titleTa: 'தாடை எலும்புடன் இயற்கையாக ஒன்றிணைதல்',
+            descEn: 'During healing, living jawbone naturally grows around the metal post (implant) to hold the future tooth steady.',
             descTa: 'எலும்பு செல்கள் டைட்டானியத்துடன் இயற்கையாக இணைந்து அதனை ஒரு உண்மையான பல் வேர் போல உறுதியாக்குகிறது.',
           },
           {
@@ -193,16 +195,16 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Periodontal Screening & Plaque Assessment',
+            titleEn: 'Checking Your Teeth and Gums',
             titleTa: 'பல் & ஈறு ஆரம்ப நிலை பரிசோதனை',
             descEn: 'A comfortable inspection checks gum health, noting any focal points of surface plaque, tobacco stains, or calculus.',
             descTa: 'பற்கள் மற்றும் ஈறுகளின் ஆரோக்கியம் பரிசோதிக்கப்பட்டு, கறை மற்றும் படிவுகள் உள்ள இடங்கள் கண்டறியப்படுகின்றன.',
           },
           {
             num: 2,
-            titleEn: 'Gentle Supragingival Ultrasonic Scaling',
+            titleEn: 'Gentle Cleaning Above the Gumline',
             titleTa: 'அல்ட்ராசோனிக் மூலம் மேற்பரப்பு படிவு நீக்கம்',
-            descEn: 'A smooth cavitron tip uses cool water vibrations to wash away hardened tartar above the gumline without scratching enamel.',
+            descEn: 'A smooth vibrating tip uses cool water to rinse away hardened tartar above the gums without scratching your outer tooth layer.',
             descTa: 'குளிர்ந்த நீர் தெளிக்கும் அல்ட்ராசோனிக் கருவி மூலம் பற்களின் மேல் படிந்துள்ள காரை மற்றும் கறைகள் எளிதாக அகற்றப்படுகின்றன.',
           },
           {
@@ -227,7 +229,7 @@ export default function ProcedureDetailClientView({
             num: 2,
             titleEn: 'Gentle Socket Expansion & Elevation',
             titleTa: 'பல் வேரை மென்மையாக தளர்த்துதல்',
-            descEn: 'A precision dental elevator applies controlled, gentle rocking pressure to gently expand the alveolar socket ligament.',
+            descEn: 'A slim dental tool gently loosens the tooth inside its bone socket before it is lifted out.',
             descTa: 'சிறப்பு கருவி மூலம் பல்லின் வேர் பகுதியை எலும்பிலிருந்து விடுவிக்க மென்மையான அழுத்தம் செலுத்தப்படுகிறது.',
           },
           {
@@ -273,7 +275,7 @@ export default function ProcedureDetailClientView({
             num: 4,
             titleEn: 'Antiseptic Irrigation & Dissolvable Suturing',
             titleTa: 'கிருமிநாசினி சுத்தம் & கரையும் தையல்',
-            descEn: 'The surgical site is irrigated with sterile saline, and dissolvable micro-sutures protect the gum tissue as it heals.',
+            descEn: 'The spot is rinsed gently with clean saltwater, and small dissolvable stitches may protect the gums as they heal.',
             descTa: 'சிகிச்சை செய்த பகுதி தூய்மையாக்கப்பட்டு, ஈறு வேகமாக ஆறுவதற்காக தானாகக் கரையும் நுண்ணிய தையல் போடப்படுகிறது.',
           },
         ];
@@ -321,9 +323,9 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 2,
-            titleEn: 'Light-Cured Gingival Barrier Protection',
-            titleTa: 'ஈறுகளுக்கான பாதுகாப்பு அரண் (Gingival Barrier)',
-            descEn: 'A protective resin dam is painted along the gumline and cured solid to shield delicate tissues from whitening gel.',
+            titleEn: 'Shielding Your Gums Before Whitening',
+            titleTa: 'ஈறுகளுக்கான பாதுகாப்புப் பூச்சு',
+            descEn: 'A soft protective barrier is painted along the edge of your gums and hardened with a blue light so whitening gel does not irritate them.',
             descTa: 'வெளுப்பாக்கும் ஜெல் ஈறுகளில் படாமல் இருக்க, ஈறு வரிசையில் நீல நிற பாதுகாப்பு அரண் பூசி கெட்டியாக்கப்படுகிறது.',
           },
           {
@@ -403,7 +405,7 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 3,
-            titleEn: 'Clinical Delivery & Occlusal Calibration',
+            titleEn: 'Fitting Your New Tooth & Checking Your Bite',
             titleTa: 'பொருத்திப் பார்த்தல் & சரிசெய்தல்',
             descEn: 'The dentist checks insertion, retention, and adjusts contact balance with articulation paper for effortless nocturnal breathing.',
             descTa: 'வாய் பகுதியில் அட்டை சரியாக அமர்கிறதா என சோதித்து மெல்லும் சமநிலை துல்லியமாக சரிசெய்யப்படுகிறது.',
@@ -416,7 +418,7 @@ export default function ProcedureDetailClientView({
             num: 1,
             titleEn: 'Intraoral Arch Morphology Mapping',
             titleTa: 'தாடை அமைப்பு அளவீடு',
-            descEn: 'A high-definition 3D digital model maps the maxillary teeth, alveolar ridge, and gingival vestibule.',
+            descEn: 'A quick digital scan maps your upper teeth, gums, and jaw shape comfortably.',
             descTa: 'மேல் தாடை பற்கள் மற்றும் ஈறுகளின் அமைப்பு நவீன ஸ்கேனர் மூலம் பதிவு செய்யப்படுகிறது.',
           },
           {
@@ -496,16 +498,16 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Microscopic Caries Debridement & Pulp Exposure Assessment',
+            titleEn: 'Gently Removing Deep Decay & Checking the Nerve',
             titleTa: 'சொத்தை நீக்கம் & நரம்பு நிலை பரிசோதனை',
-            descEn: 'The doctor gently removes deep infected dentin under magnification, assessing pulp vascularity and bleeding control.',
+            descEn: 'Your dentist carefully removes soft decayed tooth structure and checks whether the inner nerve is healthy enough to protect.',
             descTa: 'நரம்புப் பகுதிக்கு அருகில் உள்ள சொத்தை கவனமாக அகற்றப்பட்டு நரம்பின் இரத்த ஓட்டம் மற்றும் ஆரோக்கியம் பரிசோதிக்கப்படுகிறது.',
           },
           {
             num: 2,
             titleEn: 'Bioactive Calcium Silicate (MTA) Placement',
             titleTa: 'பயோ ஆக்டிவ் தாது மருந்து வைத்தல்',
-            descEn: 'A mineral trioxide aggregate (MTA) or calcium hydroxide dressing is gently placed directly over the vulnerable pulp tissue.',
+            descEn: 'A gentle soothing medicine is placed over the inner tooth area to calm the nerve and help the tooth protect itself.',
             descTa: 'நரம்பு திசுவின் மேல் புதிய எலும்பு அடுக்கு உருவாக தூண்டும் சிறப்பு பயோ-செராமிக் மருந்து மென்மையாக வைக்கப்படுகிறது.',
           },
           {
@@ -542,7 +544,7 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 4,
-            titleEn: 'Three-Dimensional Bioceramic Obturation',
+            titleEn: 'Sealing the Cleaned Root Channels',
             titleTa: 'முப்பரிமாண பயோ-செராமிக் சீலிங்',
             descEn: 'Canals are hermetically refilled with warm biocompatible gutta-percha and sealer, topped with a protective core.',
             descTa: 'கிருமி நீக்கம் செய்யப்பட்ட கால்வாய்கள் மீண்டும் தொற்று ஏற்படாத வண்ணம் பயோ-செராமிக் கொண்டு முழுமையாக சீல் செய்யப்படுகிறது.',
@@ -562,12 +564,12 @@ export default function ProcedureDetailClientView({
             num: 2,
             titleEn: 'Root Tip Resection (3mm Apical Removal)',
             titleTa: 'வேர் முனை வெட்டுதல் (3 மிமீ)',
-            descEn: 'The doctor precisely resects the terminal 3mm of the infected root tip containing complex microscopic ramifications.',
+            descEn: 'The dentist carefully removes the tiny infected tip at the very bottom of the tooth root.',
             descTa: 'தொற்று மறைந்திருக்க வாய்ப்புள்ள வேரின் கடைசி 3 மிமீ முனை பகுதி துல்லியமாக வெட்டி அகற்றப்படுகிறது.',
           },
           {
             num: 3,
-            titleEn: 'Ultrasonic Retrograde Canal Preparation',
+            titleEn: 'Cleaning the Root Tip Area',
             titleTa: 'அல்ட்ராசோனிக் மூலம் பின்னோக்கி சுத்தம் செய்தல்',
             descEn: 'A micro-angled ultrasonic tip cleans a 3mm depth cavity within the remaining root canal from the bottom upward.',
             descTa: 'சிறிய அல்ட்ராசோனிக் கருவி மூலம் வேரின் உள் பகுதி பின்னோக்கி ஆழமாக சுத்தப்படுத்தப்படுகிறது.',
@@ -576,7 +578,7 @@ export default function ProcedureDetailClientView({
             num: 4,
             titleEn: 'Bioceramic Retro-Fill & Micro-Suturing',
             titleTa: 'பயோ-செராமிக் சீலிங் & தையல் போடுதல்',
-            descEn: 'A biocompatible mineral trioxide aggregate (MTA) retrograde filling seals the root end, followed by delicate micro-sutures.',
+            descEn: 'A safe dental sealer closes the bottom of the root tip, and the gum is gently closed with tiny stitches.',
             descTa: 'வேர் முனை பயோ-செராமிக் கொண்டு நிரந்தரமாக மூடப்பட்டு ஈறுகள் மெல்லிய தையல்கள் மூலம் மீண்டும் இணைக்கப்படுகின்றன.',
           },
         ];
@@ -610,23 +612,23 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Profound Local Anesthesia & Sulcular Incision',
+            titleEn: 'Numbing the Gums & Gently Lifting the Gum Edge',
             titleTa: 'மரத்துப்போகும் மருந்து & மெல்லிய ஈறு கீறல்',
-            descEn: 'The area is fully numbed and a delicate sulcular incision is made along the gingival margin to initiate flap access.',
+            descEn: 'The area is numbed first, and the dentist makes a tiny opening along the gum edge so they can reach deep buildup safely.',
             descTa: 'சிகிச்சை பகுதி மரத்துப்போக செய்யப்பட்டு, ஈறு விளிம்பில் மெல்லிய நுண் கீறல் போடப்படுகிறது.',
           },
           {
             num: 2,
             titleEn: 'Full-Thickness Flap Elevation',
             titleTa: 'ஈறு திசுவை மென்மையாக விலக்குதல்',
-            descEn: 'The gum tissue is gently elevated back from the teeth, revealing subgingival calculus and alveolar bone defects.',
+            descEn: 'The gum is gently lifted aside to show hidden tartar on the tooth roots and check the supporting bone underneath.',
             descTa: 'பற்கள் மற்றும் எலும்பு பரப்பை தெளிவாகப் பார்க்க ஈறு திசு மென்மையாக விலக்கப்படுகிறது.',
           },
           {
             num: 3,
-            titleEn: 'Ultrasonic Debridement & Root Planing',
+            titleEn: 'Deep Root Cleaning & Smoothing',
             titleTa: 'அல்ட்ராசோனிக் மூலம் காரை மற்றும் தொற்று நீக்கம்',
-            descEn: 'Micro-ultrasonic tips and specialized curettes meticulously debride bacterial biofilm and smooth contaminated root surfaces.',
+            descEn: 'Fine vibrating water tools and gentle hand instruments clear away plaque and tartar from the roots and smooth them clean.',
             descTa: 'நுண் கருவிகள் கொண்டு வேர் பரப்புகளில் படிந்துள்ள கடினமான காரைகள் மற்றும் நச்சுக்கள் நீக்கப்பட்டு சமன் செய்யப்படுகிறது.',
           },
           {
@@ -681,14 +683,14 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 2,
-            titleEn: 'Conservative Gingival Recontouring',
+            titleEn: 'Gently Reshaping the Gumline',
             titleTa: 'ஈறு விளிம்பு மறுசீரமைப்பு',
             descEn: 'Excess or uneven gum tissue is micro-surgically contoured to establish symmetrical, aesthetic gum architecture.',
             descTa: 'அதிகமாக உள்ள அல்லது சீரற்ற ஈறு திசுக்கள் மென்மையாக நீக்கப்பட்டு அழகிய வளைவு அமைக்கப்படுகிறது.',
           },
           {
             num: 3,
-            titleEn: 'Minimal Alveolar Bone Ostectomy',
+            titleEn: 'Small Smoothing of the Supporting Bone (When Needed)',
             titleTa: 'சிறிய அளவு எலும்பு சமன் செய்தல்',
             descEn: 'A microscopic rim of bone is gently recontoured to establish a healthy 2-3mm biologic zone between the bone and restoration margin.',
             descTa: 'கேப் மற்றும் எலும்புக்கு இடையே ஆரோக்கியமான இடைவெளி இருக்க மிகக் குறைந்த அளவு எலும்பு மறுவடிவமைக்கப்படுகிறது.',
@@ -697,7 +699,7 @@ export default function ProcedureDetailClientView({
             num: 4,
             titleEn: 'Flap Adaptation & Provisional Stabilization',
             titleTa: 'ஈறு பொருத்துதல் & தற்காலிக பாதுகாப்பு',
-            descEn: 'Tissues are stabilized with fine sutures, allowing sound supragingival tooth structure to heal completely prior to crown fabrication.',
+            descEn: 'The gums are placed back neatly with fine stitches so everything heals smoothly before your new tooth cap is made.',
             descTa: 'திசுக்கள் தையல்களால் மூடப்பட்டு, புதிய கேப் தயாரிப்பதற்கு முன்பாக முழுமையாக ஆற அனுமதிக்கப்படுகிறது.',
           },
         ];
@@ -722,7 +724,7 @@ export default function ProcedureDetailClientView({
             num: 3,
             titleEn: 'Immediate Mobility Check & Rapid Healing',
             titleTa: 'நாக்கு/உதடு அசைவு சோதனை & விரைவு குணம்',
-            descEn: 'Full unhindered tongue or lip mobility is immediately verified, requiring only minimal self-dissolving micro-sutures or laser seal.',
+            descEn: 'The dentist checks right away that your lip or tongue moves freely, using tiny dissolvable stitches if needed to help healing.',
             descTa: 'உதடு அல்லது நாக்கின் இயல்பான அசைவு உடனடியாக உறுதி செய்யப்பட்டு விரைவாக குணமாக வழிகாட்டப்படுகிறது.',
           },
         ];
@@ -738,7 +740,7 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 2,
-            titleEn: 'Debridement & Granulation Curettage',
+            titleEn: 'Cleaning the Infected Pocket',
             titleTa: 'குழி சுத்தம் & கிருமி நீக்கம்',
             descEn: 'The extraction socket is gently curetted of residual inflammatory tissue and rinsed with sterile antibacterial irrigant.',
             descTa: 'பல் எடுக்கப்பட்ட குழி கிருமிகள் இன்றி முழுமையாக சுரண்டப்பட்டு சுத்தப்படுத்தப்படுகிறது.',
@@ -795,7 +797,7 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Maxillary Lateral Window / Crestal Access',
+            titleEn: 'Opening a Small Space Below the Upper Sinus',
             titleTa: 'மேல் தாடை சைனஸ் அணுகல் துவாரம்',
             descEn: 'A tiny, oval lateral window is prepared through the upper jaw bone using gentle piezoelectric ultrasonic instruments.',
             descTa: 'அதிநவீன அல்ட்ராசோனிக் கருவி கொண்டு மேல் தாடை எலும்பில் சிறிய துவாரம் மென்மையாக அமைக்கப்படுகிறது.',
@@ -866,9 +868,9 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 2,
-            titleEn: 'Osseointegration & Abutment Connection',
+            titleEn: 'Bone Healing & Attaching the Connector Post',
             titleTa: 'எலும்புடன் இணைதல் & இணைப்பு பகுதி பொருத்துதல்',
-            descEn: 'Following healing and osseointegration, precision titanium abutments are securely screwed into each implant body.',
+            descEn: 'Once your jawbone heals tightly around each implant post, small metal connectors are attached on top to hold the replacement teeth.',
             descTa: 'இம்பிளான்ட் எலும்புடன் உறுதியாக இணைந்த பின், அதன் மேல் பல் பாலத்தை தாங்கும் இணைப்புகள் பொருத்தப்படுகின்றன.',
           },
           {
@@ -914,7 +916,7 @@ export default function ProcedureDetailClientView({
             num: 4,
             titleEn: 'Definitive Zirconia Full-Arch Delivery',
             titleTa: 'நிரந்தர ஜிர்கோனியா முழு பாலம் பொருத்துதல்',
-            descEn: 'After 3 to 6 months of bone integration, the definitive custom-milled monolithic zirconia prosthesis is torqued into place.',
+            descEn: 'After the jawbone has healed around the implants, your custom full arch of replacement teeth is secured onto them.',
             descTa: 'எலும்பு முழுமையாக ஆறிய பின், அழகிய மற்றும் அதிக ஆயுள் கொண்ட நிரந்தர முழு தாடை பற்கள் பாலம் பொருத்தப்படுகிறது.',
           },
         ];
@@ -925,7 +927,7 @@ export default function ProcedureDetailClientView({
             num: 1,
             titleEn: 'Preliminary & Border-Molded Secondary Impressions',
             titleTa: 'துல்லியமான ஆரம்ப மற்றும் இறுதி அளவீடுகள்',
-            descEn: 'Custom impression trays and border molding capture dynamic muscular movements and the peripheral seal of the edentulous ridge.',
+            descEn: 'Soft molds capture the exact curve of your gums and natural lip movement so your new denture stays snug when talking and chewing.',
             descTa: 'தாடையின் விளிம்புகள் மற்றும் மென்மையான தசை அசைவுகளை மிகத்துல்லியமாகப் பதிவு செய்ய அளவீடுகள் எடுக்கப்படுகின்றன.',
           },
           {
@@ -944,7 +946,7 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 4,
-            titleEn: 'Definitive Delivery, Occlusal Equilibration & Tissue Care',
+            titleEn: 'Fitting Your Dentures, Bite Check & Care Tips',
             titleTa: 'நிரந்தர பற்கள் வழங்குதல் & ஈறு பராமரிப்பு வழிகாட்டல்',
             descEn: 'The denture is delivered, balanced for chewing, with guidance on daily hygiene, soft-tissue rest, and periodic check-ups.',
             descTa: 'அக்ரிலிக் பற்கள் பொருத்தப்பட்டு, ஈறுகளில் அழுத்தம் இன்றி சீராக உணவு மெல்லும்படி சரிசெய்யப்பட்டு, தூய்மை மற்றும் மருத்துவப் பரிசோதனை முறைகள் விளக்கப்படுகின்றன.',
@@ -964,12 +966,12 @@ export default function ProcedureDetailClientView({
             num: 2,
             titleEn: 'High-Precision Master Impression',
             titleTa: 'உயர் துல்லிய இறுதி அளவீடு எடுத்தல்',
-            descEn: 'An elastomeric impression captures minute contours of remaining teeth and soft-tissue edentulous spans.',
+            descEn: 'Soft dental molds record the exact shape of your remaining teeth and empty gum spaces so your partial denture fits smoothly.',
             descTa: 'எஞ்சிய பற்கள் மற்றும் பல் இல்லாத ஈறு பகுதியின் துல்லியமான மாதிரி எடுக்கப்படுகிறது.',
           },
           {
             num: 3,
-            titleEn: 'Metal Framework Fitting & Occlusal Rim Try-In',
+            titleEn: 'Trying the Support Frame & Checking Your Bite',
             titleTa: 'உலோக சட்டம் பொருத்தம் பார்த்தல்',
             descEn: 'The custom cobalt-chromium cast framework is checked for passive, friction-free adaptation and secure clasping.',
             descTa: 'உறுதியான கோபால்ட்-குரோமியம் உலோக சட்டம் பற்களின் மீது கச்சிதமாக அமர்வது உறுதி செய்யப்படுகிறது.',
@@ -987,7 +989,7 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Comprehensive Diagnostic Occlusal & TMJ Analysis',
+            titleEn: 'Full Mouth, Bite & Jaw Joint Checkup',
             titleTa: 'முழுமையான கடி அமைப்பு & TMJ மூட்டு பரிசோதனை',
             descEn: 'Digital facebow records, articulated study casts, and 3D imaging map individual jaw biomechanics and tooth wear.',
             descTa: 'தாடை மூட்டுகளின் இயக்கம், தசை செயல்பாடு மற்றும் பற்கள் தேய்மானம் ஆகியவை 3D டிஜிட்டல் முறையில் விரிவாக ஆய்வு செய்யப்படுகின்றன.',
@@ -1015,7 +1017,7 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 5,
-            titleEn: 'Definitive Ceramic Bonding & Occlusal Refinement',
+            titleEn: 'Placing Your Final Tooth Restorations & Bite Check',
             titleTa: 'நிரந்தர பீங்கான் மகுடங்கள் பொருத்துதல் & சமநிலைப்படுத்துதல்',
             descEn: 'Custom ceramic or zirconia crowns are bonded and fine-tuned to deliver stable, individualized functional harmony.',
             descTa: 'அழகிய மற்றும் அதீத வலிமை கொண்ட ஜிர்கோனியா அல்லது பீங்கான் பற்கள் நிரந்தரமாக ஒட்டப்பட்டு சீரான சமநிலையில் முடிக்கப்படுகிறது.',
@@ -1115,16 +1117,16 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Diagnostic Pulp Evaluation & Moisture Isolation',
+            titleEn: 'Checking the Baby Tooth Nerve & Keeping It Dry',
             titleTa: 'நரம்பு நிலை மதிப்பீடு & தனிமைப்படுத்துதல்',
             descEn: 'The tooth vitality is confirmed and isolated with a rubber dam to protect the surgical site from saliva contamination.',
             descTa: 'பல்லின் நரம்பு உயிருடன் இருப்பது உறுதி செய்யப்பட்டு, எச்சில் படாமல் இருக்க ரப்பர் டேம் கொண்டு பல் தனிமைப்படுத்தப்படுகிறது.',
           },
           {
             num: 2,
-            titleEn: 'Caries Removal & Coronal Pulp Amputation',
+            titleEn: 'Removing Decay & Upper Irritated Nerve',
             titleTa: 'சொத்தை அகற்றுதல் & மேற்பகுதி நரம்பு நீக்கம்',
-            descEn: 'Caries is removed and coronal pulp amputated, carefully verifying that root canal pulp tissue remains healthy and vital.',
+            descEn: 'Tooth decay and only the irritated top part of the nerve are removed, leaving the deeper healthy root tissue in place.',
             descTa: 'சொத்தை நீக்கப்பட்டு, பல்லின் மேற்பகுதி நரம்பு மட்டும் அகற்றப்பட்டு வேர்ப்பகுதி நரம்புகள் ஆரோக்கியமாக இருப்பது உறுதி செய்யப்படுகிறது.',
           },
           {
@@ -1168,7 +1170,7 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 4,
-            titleEn: 'Occlusal Assessment, Cement Clearing & Polish',
+            titleEn: 'Checking Your Child’s Bite & Smoothing Edges',
             titleTa: 'கடி அமைப்பை சரிபார்த்தல் & உபரி சிமெண்ட் நீக்குதல்',
             descEn: 'Excess cement is removed, chewing contacts verified, and the durable restoration polished to support comfortable eating.',
             descTa: 'வெளிவந்த உபரி சிமெண்ட் அகற்றப்பட்டு, குழந்தை இயல்பாக மெல்ல முடிகிறதா என சோதிக்கப்பட்டு பளபளப்பாக்கப்படுகிறது.',
@@ -1188,7 +1190,7 @@ export default function ProcedureDetailClientView({
             num: 2,
             titleEn: 'Appliance Fitting & Laboratory Customization',
             titleTa: 'சாதனம் பொருத்துதல் & பிரத்யேக தயாரிப்பு',
-            descEn: 'An anchor band or model is custom-fitted to adjacent dentition, customizing a passive loop or arch wire for the edentulous space.',
+            descEn: 'A small metal ring fits around the tooth next door, holding a smooth wire loop to keep space open for the new adult tooth.',
             descTa: 'பக்கத்து கடவாய்ப் பல்லுக்கு வளையம் பொருத்தப்பட்டு, இடைவெளியைப் பாதுகாக்க பிரத்யேக கம்பி வளையம் வடிவமைக்கப்படுகிறது.',
           },
           {
@@ -1207,7 +1209,7 @@ export default function ProcedureDetailClientView({
             num: 1,
             titleEn: 'Aesthetic Analysis & Diagnostic Mockup',
             titleTa: 'புன்னகை வடிவமைப்பு & மாதிரியமைப்பு',
-            descEn: 'Facial aesthetics, shade, and occlusal guidance are evaluated, accompanied by a diagnostic wax-up to preview desired contours.',
+            descEn: 'Tooth shade, smile balance, and how your teeth meet are reviewed together, often with a preview model before making the final shells.',
             descTa: 'முக அமைப்பு, பல்லின் நிறம் மற்றும் கடிக்கும் விசை ஆகியவை பரிசோதிக்கப்பட்டு, புன்னகை வடிவமைப்பு மாதிரி மூலம் முன்கூட்டியே திட்டமிடப்படுகிறது.',
           },
           {
@@ -1226,9 +1228,9 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 4,
-            titleEn: 'Adhesive Cementation, Occlusal Refinement & Lifelong Maintenance',
+            titleEn: 'Bonding Your Veneers, Bite Check & Long-Term Care',
             titleTa: 'பிசின் ஒட்டுதல் & வாழ்நாள் பராமரிப்புத் திட்டம்',
-            descEn: 'Enamel conditioning and resin bonding seal the veneers, followed by occlusal adjustment, tailored nightguard evaluation, and lifelong recall planning.',
+            descEn: 'The tooth surfaces are prepared gently and bonded to your thin shells, then checked for an even bite along with simple care tips.',
             descTa: 'ரெசின் சிமெண்ட் கொண்டு வெனியர்கள் உறுதியாக ஒட்டப்படுகின்றன; கடிக்கும் விசை சரிசெய்யப்பட்டு, பற்காப்பு (Nightguard) மற்றும் எதிர்கால பராமரிப்பு முறைகள் திட்டமிடப்படுகின்றன.',
           },
         ];
@@ -1237,9 +1239,9 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Aesthetic Periodontal Mapping & Biological Width Assessment',
+            titleEn: 'Measuring Your Gumline & Smile Balance',
             titleTa: 'ஈறு அமைப்பு வரைபடம் & திசு பரிசோதனை',
-            descEn: 'Gingival margins, smile symmetry, and supracrestal tissue dimensions coronal to alveolar bone are measured to ensure soft-tissue-only suitability.',
+            descEn: 'Your dentist checks gum height and smile balance carefully to confirm only a small gum-edge adjustment is needed.',
             descTa: 'ஈறுகளின் சமச்சீர்மை மற்றும் தாடை எலும்புக்கு மேல் உள்ள திசு இடைவெளி பரிசோதிக்கப்பட்டு, மென்மையான திசு சீரமைப்பு மட்டும் போதுமா என மதிப்பீடு செய்யப்படுகிறது.',
           },
           {
@@ -1269,14 +1271,14 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 2,
-            titleEn: 'Socket Inspection, Gentle Debridement & Replantation',
+            titleEn: 'Gently Cleaning the Tooth Socket & Putting the Tooth Back',
             titleTa: 'எலும்புக்குழி பரிசோதனை & பல்லை மீண்டும் பொருத்துதல்',
-            descEn: 'Under local anesthesia, the alveolar socket is gently cleared of blood clots and the tooth is repositioned into its anatomical position without force.',
+            descEn: 'After numbing the area, the dentist gently rinses the empty socket and guides the tooth carefully back into place without forcing it.',
             descTa: 'மயக்க மருந்து வழங்கப்பட்டு, எலும்புக்குழி மென்மையாகச் சுத்தம் செய்யப்பட்டு, பல் மீண்டும் அதன் சரியான இடத்தில் மென்மையாகப் பொருத்தப்படுகிறது.',
           },
           {
             num: 3,
-            titleEn: 'Flexible Splinting & Occlusal Verification',
+            titleEn: 'Gentle Support Splint & Bite Check',
             titleTa: 'நெகிழ்வான கம்பி மூலம் கட்டுதல் & கடி அமைப்பு ஆய்வு',
             descEn: 'A passive, flexible splint is bonded to adjacent teeth to stabilize the replanted tooth while allowing physiological micromovement for PDL healing.',
             descTa: 'பக்கத்து பற்களுடன் சேர்த்து மெல்லிய நெகிழ்வான கம்பி (Flexible Splint) ஒட்டப்பட்டு பல் அசையாமல் நிலைநிறுத்தப்படுகிறது.',
@@ -1285,7 +1287,7 @@ export default function ProcedureDetailClientView({
             num: 4,
             titleEn: 'Tetanus Review & Tailored Endodontic Management',
             titleTa: 'தடுப்பூசி ஆய்வு & தனிப்பயனாக்கப்பட்ட வேர்க்கால் சிகிச்சை',
-            descEn: 'Tetanus status is assessed; mature teeth with closed apices generally require endodontics within 7–14 days, while immature open-apex teeth are monitored for revascularization.',
+            descEn: 'Tetanus protection is checked; adult teeth often need a root canal shortly afterward to prevent nerve problems, while younger developing teeth are watched closely.',
             descTa: 'டெட்டனஸ் தடுப்பூசி சரிபார்க்கப்படுகிறது; வேர் மூடிய முதிர்ந்த பற்களுக்கு 7-14 நாட்களுக்குள் வேர்க்கால் சிகிச்சையும், இளம் பற்களுக்கு நரம்பு மீட்சி கண்காணிப்பும் மேற்கொள்ளப்படுகிறது.',
           },
         ];
@@ -1294,16 +1296,16 @@ export default function ProcedureDetailClientView({
         return [
           {
             num: 1,
-            titleEn: 'Emergency Triage, Radiographic & Pulpal Evaluation',
+            titleEn: 'Quick Exam, X-Ray & Checking the Tooth Nerve',
             titleTa: 'அவசரப் பரிசோதனை, எக்ஸ்-ரே & நரம்பு ஆய்வு',
-            descEn: 'Clinical examination and radiographs identify fracture extent, pulpal involvement, root integrity, and surrounding alveolar bone status.',
+            descEn: 'Your dentist looks at the tooth and takes an X-ray to see how deep the break goes and whether the root or inner nerve was affected.',
             descTa: 'பல் உடைந்த விதம், உள்பகுதி நரம்பு வெளிப்பட்டுள்ளதா, மற்றும் வேரில் விரிசல் உள்ளதா என்பது எக்ஸ்-ரே மூலம் துல்லியமாகப் பரிசோதிக்கப்படுகிறது.',
           },
           {
             num: 2,
-            titleEn: 'Dentin Sealing or Individualized Vital Pulp Therapy',
+            titleEn: 'Protecting the Exposed Tooth Layer or Nerve',
             titleTa: 'டென்டின் பாதுகாப்பு அல்லது தனிப்பயனாக்கப்பட்ட நரம்பு சிகிச்சை',
-            descEn: 'Exposed dentin is sealed; for complicated fractures with vital pulp exposure, pulp capping or partial Cvek pulpotomy is tailored to exposure size and contamination.',
+            descEn: 'The exposed middle layer is sealed right away; if the inner nerve is slightly uncovered, calming medicine protects it.',
             descTa: 'வெளிப்பட்ட டென்டின் மூடப்படுகிறது; நரம்பு வெளிப்பட்டிருந்தால், பல்லின் உயிரோட்டத்தைப் பாதுகாக்க துளையின் அளவு மற்றும் நேரத்திற்கேற்ப உயிருள்ள நரம்பு சிகிச்சை செய்யப்படுகிறது.',
           },
           {
@@ -1321,21 +1323,21 @@ export default function ProcedureDetailClientView({
             num: 1,
             titleEn: 'Comprehensive Abutment & Margin Inspection',
             titleTa: 'அடித்தளப் பல் & பற்காப்பு மூடி பரிசோதனை',
-            descEn: 'The underlying abutment tooth and restoration intaglio are evaluated clinically and radiographically to rule out recurrent caries, fracture, or periodontal defects.',
+            descEn: 'The tooth underneath and the inside of your loose crown are checked by eye and X-ray to make sure there is no new decay or crack.',
             descTa: 'பற்காப்பு மூடி கழன்றதற்கான காரணத்தை அறிய பல்லில் மீண்டும் சொத்தை, வேர் விரிசல் அல்லது ஈறு பாதிப்பு உள்ளதா என எக்ஸ்-ரே மூலம் பரிசோதிக்கப்படுகிறது.',
           },
           {
             num: 2,
-            titleEn: 'Cement Debridement, Disinfection & Try-In Verification',
+            titleEn: 'Cleaning Old Glue & Testing the Fit',
             titleTa: 'பழைய சிமெண்ட் நீக்கம், கிருமிநாசினி & பொருத்திப் பார்த்தல்',
             descEn: 'Old luting cement is completely removed from restoration and abutment, surfaces are disinfected, and passive, rocking-free seatability is verified.',
             descTa: 'பழைய சிமெண்ட் எச்சங்கள் முற்றிலும் அகற்றப்பட்டு, கிருமிநாசினி கொண்டு சுத்தம் செய்யப்பட்டு, மூடி ஆட்டமின்றி சரியாகப் பொருந்துகிறதா என சரிபார்க்கப்படுகிறது.',
           },
           {
             num: 3,
-            titleEn: 'Definitive Adhesive Luting & Occlusal Clearance',
+            titleEn: 'Gluing the Cap Back & Checking Your Bite',
             titleTa: 'நிலையான சிமெண்ட் ஒட்டுதல் & கடிக்கும் விசை சரிபார்த்தல்',
-            descEn: 'Appropriate dental cement (such as resin-modified glass ionomer or adhesive resin) is placed, excess removed, and interocclusal contacts checked.',
+            descEn: 'Fresh dental glue holds the cap or bridge snugly back in place, extra glue is cleaned away, and your bite is checked.',
             descTa: 'உயர்தர டென்டல் சிமெண்ட் மூலம் மூடி நிரந்தரமாக ஒட்டப்படுகிறது; அதிகப்படியான சிமெண்ட் நீக்கப்பட்டு, கடிக்கும் போது அழுத்தம் இல்லாதவாறு சரிசெய்யப்படுகிறது.',
           },
         ];
@@ -1351,9 +1353,9 @@ export default function ProcedureDetailClientView({
           },
           {
             num: 2,
-            titleEn: 'Gradual Nitrous Oxide Titration & Anxiolysis',
+            titleEn: 'Breathing Laughing Gas Gently to Relax',
             titleTa: 'நைட்ரஸ் ஆக்சைடு படிப்படியாக செலுத்துதல் & பதற்றத் தணிவு',
-            descEn: 'Nitrous oxide is incrementally introduced with a minimum of 30% oxygen fail-safe, achieving relaxed conscious anxiolysis with intact verbal responsiveness.',
+            descEn: 'A gentle mix of laughing gas and oxygen is adjusted slowly so you feel calm and relaxed while staying awake and able to talk.',
             descTa: 'குறைந்தபட்சம் 30% ஆக்சிஜனுடன் நைட்ரஸ் ஆக்சைடு படிப்படியாக அதிகரிக்கப்பட்டு, நோயாளி முழு விழிப்புணர்வுடன் அமைதியான மனநிலையை அடைகிறார்.',
           },
           {
@@ -1483,25 +1485,25 @@ export default function ProcedureDetailClientView({
 
   const steps = getSteps();
 
-  // FAQs
+  // Patient-friendly FAQs tailored to this treatment group
   const faqs = [
     {
-      qEn: 'Will I feel any pain during this procedure?',
-      qTa: 'சிகிச்சையின் போது எனக்கு வலி தெரியுமா?',
-      aEn: `With modern local anesthesia (${anesthesiaLabel}), the treatment area is thoroughly numbed. Most patients report feeling only mild pressure, comparable to having a routine filling.`,
-      aTa: `நவீன மயக்க மருந்து முறைகள் (${anesthesiaLabel}) மூலம் சிகிச்சை பெறும் பகுதி மரத்துப்போவதால், நீங்கள் வலியை உணர மாட்டீர்கள். வெறும் லேசான அழுத்தம் மட்டுமே உணரக்கூடும்.`,
+      qEn: 'Will this treatment hurt?',
+      qTa: 'இந்த சிகிச்சையின்போது வலி ஏற்படுமா?',
+      aEn: guide.comfortAndTiming.en,
+      aTa: guide.comfortAndTiming.ta,
     },
     {
-      qEn: 'How long does recovery typically take?',
-      qTa: 'சிகிச்சைக்குப் பின் எத்தனை நாட்களில் இயல்பு நிலைக்குத் திரும்பலாம்?',
-      aEn: `Most patients resume everyday activities the next day. Any mild local sensitivity can be comfortably addressed with standard over-the-counter pain relievers.`,
-      aTa: `பெரும்பாலான நோயாளிகள் மறுநாளே தங்கள் வழக்கமான பணிகளைத் தொடரலாம். லேசான கூச்சம் அல்லது அசௌகரியம் ஓரிரு நாட்களில் தானாகவே சரியாகிவிடும்.`,
+      qEn: 'How long does recovery usually take?',
+      qTa: 'குணமாக பொதுவாக எவ்வளவு காலம் ஆகும்?',
+      aEn: guide.faqRecoveryAnswer.en,
+      aTa: guide.faqRecoveryAnswer.ta,
     },
     {
-      qEn: 'How should I prepare before my appointment?',
-      qTa: 'மருத்துவரிடம் செல்வதற்கு முன் எவ்வாறு தயாராக வேண்டும்?',
-      aEn: 'Have a light meal before your visit unless instructed otherwise, brush normally, and write down any questions you want to ask your dental team.',
-      aTa: 'மருத்துவர் வேறுவிதமாகக் கூறாத வரையில் லேசான உணவை உட்கொண்டு, வழக்கம்போல பல் துலக்கி செல்லலாம். உங்கள் சந்தேகங்களை குறித்து வைத்துக்கொள்ளுங்கள்.',
+      qEn: 'How should I get ready before my appointment?',
+      qTa: 'மருத்துவரிடம் செல்லும் முன் எப்படித் தயாராக வேண்டும்?',
+      aEn: guide.faqPrepAnswer.en,
+      aTa: guide.faqPrepAnswer.ta,
     },
   ];
 
@@ -1548,14 +1550,13 @@ export default function ProcedureDetailClientView({
           </span>
         </nav>
 
-        {/* Back Link */}
-        <Link
-          href="/explore"
-          className="inline-flex items-center gap-2 text-sm text-[#20B2AA] font-bold hover:underline mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20B2AA] rounded"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{isTamil ? 'அனைத்து சிகிச்சைகளுக்கும் திரும்பு' : 'Back to Treatment Directory'}</span>
-        </Link>
+          <Link
+            href="/explore"
+            className="inline-flex items-center gap-2 text-sm text-[#20B2AA] font-bold hover:underline mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#20B2AA] rounded"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>{isTamil ? 'சிகிச்சைப் பிரிவுகளுக்குத் திரும்பு' : 'Back to All Treatments'}</span>
+          </Link>
 
         {/* 1. DESKTOP HERO: Two-Column Side-by-Side Layout with Liquid Glass Framing */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-14">
@@ -1589,21 +1590,21 @@ export default function ProcedureDetailClientView({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#164B50]/90 via-[#164B50]/45 to-transparent flex flex-col justify-between p-6">
                       <div className="flex items-center justify-between">
                         <Badge variant="mint" className="text-xs liquid-glass-lens">
-                          {isTamil ? 'மருத்துவக் கல்வி வரைபடம்' : 'Clinical Visual Reference'}
+                          {isTamil ? 'விளக்கப் படம்' : 'Illustrated Guide'}
                         </Badge>
                         <span className="text-xs font-medium text-white/95 bg-[#164B50]/75 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/25">
-                          {isTamil ? 'வீடியோ தயாரிப்பில்' : 'Video in Preparation'}
+                          {isTamil ? 'வீடியோ விரைவில்' : 'Video Coming Soon'}
                         </span>
                       </div>
 
                       <div className="flex flex-col items-start justify-end mt-auto text-left">
                         <p className="text-base font-bold text-white drop-shadow">
-                          {isTamil ? 'வீடியோ விளக்கம் தயாரிப்பில் உள்ளது' : 'Clinical Animation in Preparation'}
+                          {isTamil ? 'வீடியோ விளக்கம் தயாராகி வருகிறது' : 'Video Guide Coming Soon'}
                         </p>
                         <p className="text-xs text-teal-50/95 max-w-md mt-1 leading-relaxed">
                           {isTamil
-                            ? 'இச்சிகிச்சைக்கான மருத்துவக் கல்வி வீடியோ மதிப்பாய்வில் உள்ளது. கீழே உள்ள 3D உடற்கூறியல் மற்றும் சிகிச்சை படிகளை ஆய்வு செய்யவும்.'
-                            : 'An accredited clinical video for this procedure is undergoing editorial review. Explore the visual illustration, 3D anatomy, and step breakdown below.'}
+                            ? 'இந்த சிகிச்சைக்கான எளிய விளக்க வீடியோ விரைவில் சேர்க்கப்படும். கீழே உள்ள 3D மாதிரி மற்றும் படிப்படியான விளக்கத்தைப் பார்க்கலாம்.'
+                            : 'An easy-to-follow video for this treatment is being prepared. Explore the interactive 3D guide and step-by-step details below.'}
                         </p>
                       </div>
                     </div>
@@ -1611,10 +1612,10 @@ export default function ProcedureDetailClientView({
                   <div className="p-3.5 bg-teal-50/70 border-t border-teal-100 flex items-center justify-between text-xs text-[#134E4A]">
                     <div className="flex items-center gap-2 font-medium">
                       <HelpCircle className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>{isTamil ? 'நோயாளி கல்வி வழிகாட்டி' : 'Patient Education Guide'}</span>
+                      <span>{isTamil ? 'நோயாளி வழிகாட்டி' : 'Patient Guide'}</span>
                     </div>
                     <span className="text-slate-500 font-medium">
-                      {isTamil ? 'கீழே சிகிச்சை படிகளைக் காண்க' : 'See treatment breakdown below'}
+                      {isTamil ? 'கீழே எளிய விளக்கத்தைப் பார்க்கவும்' : 'See plain-language guide below'}
                     </span>
                   </div>
                 </div>
@@ -1624,14 +1625,14 @@ export default function ProcedureDetailClientView({
                   <span className="w-2 h-2 rounded-full bg-[#20B2AA]" />
                   <span className="font-semibold">
                     {procedure.videoId
-                      ? (isTamil ? 'மருத்துவக் கல்வி வீடியோ' : 'Educational Procedure Guide')
-                      : (isTamil ? 'மருத்துவ விவரக் கையேடு' : 'Clinical Procedure Breakdown')}
+                      ? (isTamil ? 'எளிய விளக்க வீடியோ' : 'Helpful Video Guide')
+                      : (isTamil ? 'படிப்படியான சிகிச்சை வழிகாட்டி' : 'Step-by-Step Care Guide')}
                   </span>
                 </div>
                 <span className="text-[#587477] font-medium">
                   {procedure.videoId
-                    ? (isTamil ? 'நோயாளி வழிகாட்டல்' : 'Visual Overview')
-                    : (isTamil ? 'விளக்க உரை & உடற்கூறியல் தயார்' : 'Illustrated text & anatomy active')}
+                    ? (isTamil ? 'எளிய கண்ணோட்டம்' : 'Visual Overview')
+                    : (isTamil ? 'படிகள் & 3D மாதிரி தயார்' : 'Steps & 3D view ready')}
                 </span>
               </div>
             </LiquidGlassSurface>
@@ -1670,19 +1671,19 @@ export default function ProcedureDetailClientView({
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 text-xs text-[#20B2AA] uppercase tracking-wider font-bold">
                       <Clock className="w-3.5 h-3.5 text-[#20B2AA]" />
-                      <span>{isTamil ? 'சிகிச்சை நேரம்' : 'Estimated Time'}</span>
+                      <span>{isTamil ? 'வழக்கமான நேரம்' : 'Usual Visit Time'}</span>
                     </div>
                     <p className="text-sm font-extrabold text-[#145B59]">
-                      ~{procedure.durationMinutes} {isTamil ? 'நிமிடங்கள்' : 'minutes'}
+                      ~{procedure.durationMinutes} {isTamil ? 'நிமிடங்கள் (மாறுபடும்)' : 'minutes (varies)'}
                     </p>
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 text-xs text-[#20B2AA] uppercase tracking-wider font-bold">
                       <HeartPulse className="w-3.5 h-3.5 text-[#20B2AA]" />
-                      <span>{isTamil ? 'மயக்க மருந்து / வசதி' : 'Comfort / Numbing'}</span>
+                      <span>{isTamil ? 'வலி குறைப்பு / வசதி' : 'Numbing & Comfort'}</span>
                     </div>
-                    <p className="text-sm font-extrabold text-[#145B59] line-clamp-1">
+                    <p className="text-sm font-extrabold text-[#145B59] leading-snug">
                       {anesthesiaLabel}
                     </p>
                   </div>
@@ -1707,65 +1708,74 @@ export default function ProcedureDetailClientView({
 
         {/* 2. SUPPORTING SECTIONS BELOW THE HERO IN LIQUID GLASS */}
         <div className="space-y-16 max-w-4xl mx-auto">
-          {/* Section 1: Detailed Overview */}
+          {/* Section 1: What Is This Treatment & What Problem Does It Address */}
           <section className="space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#20B2AA]">
               <Sparkles className="w-4 h-4" />
-              <span>{isTamil ? 'சிகிச்சை விளக்கம்' : 'Clinical Overview'}</span>
+              <span>{isTamil ? 'எளிய சிகிச்சை விளக்கம்' : 'Plain-Language Guide'}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#145B59] tracking-tight">
-              {isTamil ? '1. சிகிச்சை பற்றிய பொதுவான கண்ணோட்டம்' : '1. Procedure Overview'}
+              {isTamil ? '1. இந்த சிகிச்சை என்றால் என்ன & எதற்கு உதவுகிறது?' : '1. What Is This Treatment & What Problem Does It Solve?'}
             </h2>
-            <div
-              className="prose prose-teal text-[#587477] leading-relaxed text-base liquid-glass-secondary p-8 rounded-3xl"
-              dangerouslySetInnerHTML={{ __html: overviewHtml }}
-            />
+            <div className="liquid-glass-secondary p-8 rounded-3xl space-y-6">
+              <div
+                className="prose prose-teal text-[#587477] leading-relaxed text-base max-w-none"
+                dangerouslySetInnerHTML={{ __html: overviewHtml }}
+              />
+              <div className="pt-5 border-t border-[#C8E7E3]/70">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#20B2AA] mb-2">
+                  {isTamil ? 'எந்தப் பல் பிரச்சனையை இது சரிசெய்கிறது?' : 'What Dental Problem Does It Address?'}
+                </h3>
+                <p className="text-sm sm:text-base text-[#145B59] leading-relaxed">
+                  {isTamil ? guide.problemAddressed.ta : guide.problemAddressed.en}
+                </p>
+              </div>
+            </div>
           </section>
 
-          {/* Section 2: Why Recommended */}
+          {/* Section 2: Why Someone Might Need It + Comfort & Visit Time */}
           <section className="space-y-4">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#145B59] tracking-tight">
-              {isTamil ? '2. இந்த சிகிச்சை எப்போது பரிந்துரைக்கப்படுகிறது?' : '2. Why This Procedure May Be Recommended'}
+              {isTamil ? '2. இது எப்போது தேவைப்படலாம் & வலி / நேரம்' : '2. Why Someone Might Need It, Comfort & Visit Time'}
             </h2>
-            <div className="liquid-glass-secondary p-8 rounded-3xl space-y-4">
-              <p className="text-sm text-[#587477] leading-relaxed">
-                {isTamil
-                  ? 'பல்லின் உள் கட்டமைப்பு அல்லது புறப்பரப்பு தீவிரமாக பாதிக்கப்படும் போது பற்களை பிடுங்காமல் காக்க இது செய்யப்படுகிறது:'
-                  : 'Dental professionals recommend this treatment when natural tooth structure is compromised but can still be effectively preserved:'}
-              </p>
-              <ul className="space-y-3 text-sm text-[#145B59]">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#20B2AA] shrink-0 mt-0.5" />
-                  <span>
-                    {isTamil
-                      ? 'தொடர்ச்சியான கூச்சம், சூடான அல்லது குளிர்ந்த உணவுகளை உண்ணும்போது ஏற்படும் கடுமையான வலி.'
-                      : 'Severe discomfort, spontaneous throbbing, or prolonged sensitivity to hot and cold.'}
+            <div className="liquid-glass-secondary p-8 rounded-3xl space-y-6">
+              <div className="space-y-3">
+                <p className="text-sm text-[#587477] leading-relaxed">
+                  {isTamil
+                    ? 'பின்வரும் பொதுவான காரணங்களுக்காக உங்கள் பல் மருத்துவர் இந்த சிகிச்சையைப் பரிந்துரைக்கலாம் (நபருக்கு நபர் தேவை மாறுபடலாம்):'
+                    : 'Your dentist may suggest this care for several everyday reasons, depending on what they see during your exam:'}
+                </p>
+                <ul className="space-y-3 text-sm sm:text-base text-[#145B59]">
+                  {guide.whyRecommended.map((reason, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#20B2AA] shrink-0 mt-1" />
+                      <span>{isTamil ? reason.ta : reason.en}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-white/55 border border-[#C8E7E3]/80 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-bold text-[#145B59] flex items-center gap-2">
+                    <HeartPulse className="w-4 h-4 text-[#20B2AA]" />
+                    <span>{isTamil ? 'வலி ஏற்படுமா & எவ்வளவு நேரம் ஆகும்?' : 'Does It Hurt & How Long Does It Usually Take?'}</span>
+                  </h3>
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#EAF5F8] text-[#164B50]">
+                    ~{procedure.durationMinutes} {isTamil ? 'நிமிடங்கள் (மதிப்பீடு)' : 'mins (typical)'}
                   </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#20B2AA] shrink-0 mt-0.5" />
-                  <span>
-                    {isTamil
-                      ? 'ஆழமான சொத்தை பல்லின் நரம்புப் பகுதி வரை சென்று வீக்கம் அல்லது சீழ் உருவாகுதல்.'
-                      : 'Deep decay encroaching on vital inner tissue or visible swelling along the root.'}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#20B2AA] shrink-0 mt-0.5" />
-                  <span>
-                    {isTamil
-                      ? 'இயற்கையான பற்களை அகற்றிவிடாமல் வாழ்நாள் முழுவதும் பாதுகாத்தல்.'
-                      : 'Preserving the natural tooth root to prevent bone resorption and preserve facial structure.'}
-                  </span>
-                </li>
-              </ul>
+                </div>
+                <p className="text-sm text-[#587477] leading-relaxed">
+                  {isTamil ? guide.comfortAndTiming.ta : guide.comfortAndTiming.en}
+                </p>
+              </div>
             </div>
           </section>
 
-          {/* Section 3: Step-by-Step Breakdown */}
+          {/* Section 3: What Happens During Treatment */}
           <section className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#145B59] tracking-tight">
-              {isTamil ? '3. சிகிச்சை நிலைகள்' : '3. Procedure Steps'}
+              {isTamil ? '3. சிகிச்சையின்போது என்ன நடக்கும்? (படிப்படியாக)' : '3. What Happens During Treatment (Step-by-Step)'}
             </h2>
             <div className="space-y-4">
               {steps.map((step) => (
@@ -1786,33 +1796,73 @@ export default function ProcedureDetailClientView({
             </div>
           </section>
 
-          {/* Section 4: Aftercare & Recovery */}
-          <section className="space-y-4">
+          {/* Section 4: What Happens After, What to Do, What to Avoid & When to Call Dentist */}
+          <section className="space-y-5">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#145B59] tracking-tight">
-              {isTamil ? '4. சிகிச்சைக்குப் பின் கவனிப்பு & மீட்பு' : '4. Aftercare & Home Recovery'}
+              {isTamil ? '4. சிகிச்சைக்குப் பின், வீட்டுப் பராமரிப்பு & மருத்துவரை அணுக வேண்டிய நிலைகள்' : '4. After Treatment, Recovery Care & When to Call Your Dentist'}
             </h2>
-            <div className="liquid-glass-secondary p-8 rounded-3xl space-y-4">
-              <div className="flex items-center gap-2 text-[#20B2AA] font-bold text-sm">
-                <ShieldCheck className="w-4 h-4" />
-                <span>{isTamil ? 'எளிய மருத்துவப் பராமரிப்பு குறிப்புகள்' : 'Key Recovery Guidelines'}</span>
+            <div className="liquid-glass-secondary p-8 rounded-3xl space-y-6">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-[#20B2AA] font-bold text-sm">
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>{isTamil ? 'சிகிச்சைக்குப் பிறகு என்ன எதிர்பார்க்கலாம்?' : 'What Happens After Treatment'}</span>
+                </div>
+                <p className="text-sm sm:text-base text-[#145B59] leading-relaxed">
+                  {isTamil ? guide.afterTreatmentExpect.ta : guide.afterTreatmentExpect.en}
+                </p>
               </div>
-              <ul className="list-disc list-inside text-sm text-[#145B59] space-y-2 leading-relaxed">
-                <li>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-5 rounded-2xl bg-white/55 border border-[#C8E7E3]/80 space-y-3">
+                  <h3 className="font-bold text-sm text-[#145B59] flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#20B2AA]" />
+                    <span>{isTamil ? 'குணமாகும்போது செய்ய வேண்டியவை' : 'What to Do During Recovery'}</span>
+                  </h3>
+                  <ul className="space-y-2 text-sm text-[#587477] leading-relaxed">
+                    {guide.doDuringRecovery.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="text-[#20B2AA] font-bold">•</span>
+                        <span>{isTamil ? item.ta : item.en}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white/55 border border-[#C8E7E3]/80 space-y-3">
+                  <h3 className="font-bold text-sm text-[#145B59] flex items-center gap-2">
+                    <Ban className="w-4 h-4 text-amber-600" />
+                    <span>{isTamil ? 'தவிர்க்க வேண்டியவை' : 'What to Avoid'}</span>
+                  </h3>
+                  <ul className="space-y-2 text-sm text-[#587477] leading-relaxed">
+                    {guide.avoidDoing.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="text-amber-600 font-bold">•</span>
+                        <span>{isTamil ? item.ta : item.en}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-amber-50/75 border border-amber-200/80 space-y-2.5">
+                <h3 className="font-bold text-sm text-amber-900 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>{isTamil ? 'எப்போது உங்கள் பல் மருத்துவரைத் தொடர்பு கொள்ள வேண்டும்?' : 'When Should You Contact Your Dentist?'}</span>
+                </h3>
+                <ul className="space-y-1.5 text-sm text-amber-950/90 leading-relaxed">
+                  {guide.whenToContactDentist.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="text-amber-700 font-bold">•</span>
+                      <span>{isTamil ? item.ta : item.en}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-xs text-amber-900/80 pt-1">
                   {isTamil
-                    ? 'மயக்க மருந்து முழுமையாகக் குறையும் வரை சூடான பானங்கள் அருந்துவதையோ அல்லது சிகிச்சை பெற்ற பக்கத்தில் மெல்லுவதையோ தவிர்க்கவும்.'
-                    : 'Avoid chewing on the treated side or consuming hot liquids until numbness wears off completely.'}
-                </li>
-                <li>
-                  {isTamil
-                    ? 'லேசான வலி அல்லது அசௌகரியம் இருந்தால், மருத்துவர் பரிந்துரைத்த சாதாரண வலி நிவாரணிகளைப் பயன்படுத்தலாம்.'
-                    : 'Mild soreness is normal for 24-48 hours and is readily managed with standard medications.'}
-                </li>
-                <li>
-                  {isTamil
-                    ? 'சுற்றியுள்ள பற்களை வழக்கம்போல மென்மையாகத் துலக்கி வாயை தூய்மையாக வைத்திருங்கள்.'
-                    : 'Continue brushing and flossing other teeth gently to maintain complete oral hygiene.'}
-                </li>
-              </ul>
+                    ? 'குறிப்பு: நபருக்கு நபர் குணமாகும் வேகமும் அனுபவமும் மாறுபடலாம். உங்கள் மருத்துவர் வழங்கும் தனிப்பட்ட அறிவுரைகளையே எப்போதும் முதன்மையாகப் பின்பற்றவும்.'
+                    : 'Note: Healing speed and experience vary from person to person. Always follow your own dentist’s personalized instructions first.'}
+                </p>
+              </div>
             </div>
           </section>
 
@@ -1820,7 +1870,7 @@ export default function ProcedureDetailClientView({
           <section className="space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#20B2AA]">
               <HelpCircle className="w-4 h-4" />
-              <span>{isTamil ? 'அடிக்கடி கேட்கப்படும் கேள்விகள்' : 'Patient Questions'}</span>
+              <span>{isTamil ? 'அடிக்கடி கேட்கப்படும் கேள்விகள்' : 'Common Patient Questions'}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#145B59] tracking-tight">
               {isTamil ? '5. பொதுவான சந்தேகங்கள் & பதில்கள்' : '5. Frequently Asked Questions'}
@@ -1843,12 +1893,12 @@ export default function ProcedureDetailClientView({
           <section className="space-y-6 pt-6 border-t border-[#C8E7E3]/70">
             <div>
               <h2 className="text-2xl font-bold text-[#145B59]">
-                {isTamil ? '6. தொடர்புடைய பிற சிகிச்சைகள்' : '6. Related Procedures'}
+                {isTamil ? '6. தொடர்புடைய பிற சிகிச்சைகள்' : '6. Related Treatments You May Find Helpful'}
               </h2>
               <p className="text-xs text-[#587477] mt-1">
                 {isTamil
-                  ? 'நோயாளிகள் தொடர்ந்து பார்வையிடும் இதர பல் சிகிச்சை வழிகாட்டிகள்.'
-                  : 'Patients exploring this procedure frequently read these related clinical guides.'}
+                  ? 'இதனுடன் தொடர்புடைய மற்ற பல் பராமரிப்பு வழிகாட்டிகளை இங்கே பார்க்கலாம்.'
+                  : 'Other dental care topics that people reading this guide often explore next.'}
               </p>
             </div>
 

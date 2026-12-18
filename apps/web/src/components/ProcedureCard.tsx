@@ -36,7 +36,7 @@ export function ProcedureCard({ procedure, lang = 'en', coverImagePath }: Proced
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#F5FAF9] to-[#DDF5F1]/70 border-b border-[#C8E7E3]/60">
         <Image
           src={imageSrc}
-          alt={isTamil ? `${title} விளக்கம்` : `${title} clinical illustration`}
+          alt={isTamil ? `${title} விளக்கப் படம்` : `${title} treatment guide visual`}
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-500"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

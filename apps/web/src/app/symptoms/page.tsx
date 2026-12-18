@@ -14,54 +14,74 @@ export default function SymptomsPage() {
 
   const commonSymptoms = [
     {
-      titleEn: 'Sudden Sharp Pain While Chewing',
+      titleEn: 'Sudden Sharp Pain When Biting or Chewing',
       titleTa: 'மெல்லும்போது ஏற்படும் தீவிர பல் வலி',
       categorySlug: 'pain-and-sensitivity',
       categoryNameEn: 'Pain & Sensitivity',
       categoryNameTa: 'பல் வலி & கூச்சம்',
       imageSrc: '/images/procedures/pulp-capping.jpg',
-      descEn: 'May indicate a cracked tooth, deep decay reaching the pulp, or a loose filling requiring structural sealing.',
-      descTa: 'பல்லில் ஏற்பட்ட விரிசல், நரம்பை எட்டிய ஆழமான சொத்தை அல்லது பழைய அடைப்பு தளர்ந்துள்ளதைக் குறிக்கலாம்.',
+      descEn: 'This can happen if a tooth has a tiny crack, deep tooth decay reaching the sensitive inner nerve, or a filling that has become loose.',
+      descTa: 'பல்லில் சிறிய விரிசல், உள்ளே இருக்கும் நரம்பை எட்டிய ஆழமான சொத்தை அல்லது பழைய அடைப்பு தளர்ந்ததால் ஏற்படலாம்.',
+      nextStepEn: 'Next step: Avoid chewing hard foods on that side and book a dental checkup soon so the tooth can be checked.',
+      nextStepTa: 'அடுத்த படி: அந்தப் பக்கத்தில் கடின உணவு கடிப்பதைத் தவிர்த்து, விரைவில் பல் மருத்துவரிடம் பரிசோதனை செய்யவும்.',
+      urgencyEn: 'Book a visit soon (Same day if pain is severe)',
+      urgencyTa: 'விரைவில் மருத்துவரைப் பார்க்கவும் (வலி அதிகமானால் உடனே)',
     },
     {
-      titleEn: 'Persistent Sensitivity to Cold or Heat',
+      titleEn: 'Lingering Sensitivity to Hot or Cold Drinks',
       titleTa: 'சூடு அல்லது குளிருக்கு நீடிக்கும் கூச்சம்',
       categorySlug: 'pain-and-sensitivity',
       categoryNameEn: 'Pain & Sensitivity',
       categoryNameTa: 'பல் வலி & கூச்சம்',
       imageSrc: '/images/categories/pain-and-sensitivity.jpg',
-      descEn: 'Often points to exposed dentin, enamel micro-wear, or inflammation within the root pulp chamber.',
-      descTa: 'வெளிப்படும் எனாமல் தேய்மானம், டென்டின் அல்லது பல்லின் உள்பகுதியில் நரம்பு அழற்சியினால் ஏற்படலாம்.',
+      descEn: 'When the hard outer coating (enamel) wears thin or gums pull back, temperature reaches the softer tooth layer underneath or irritates the nerve inside.',
+      descTa: 'பல்லின் வெளிப்புறப் பாதுகாப்புப் படலம் தேய்ந்தாலோ ஈறு இறங்கினாலோ வெப்பம் உள்ளே சென்று நரம்பைத் தூண்டி கூச்சத்தை ஏற்படுத்தலாம்.',
+      nextStepEn: 'Next step: Use a soft-bristled brush gently and ask a dentist whether a desensitizing paste, filling, or deeper care is needed.',
+      nextStepTa: 'அடுத்த படி: மென்மையான பிரஷ் கொண்டு துலக்கி, கூச்சம் நீங்குவதற்கான சிகிச்சை தேவையா என மருத்துவரிடம் கேளுங்கள்.',
+      urgencyEn: 'Plan a dental checkup',
+      urgencyTa: 'சாதாரண பரிசோதனைக்கு நேரம் ஒதுக்கவும்',
     },
     {
-      titleEn: 'Bleeding While Brushing or Flossing',
+      titleEn: 'Bleeding Gums When Brushing or Flossing',
       titleTa: 'பல் துலக்கும்போது ஈறுகளில் இரத்தம்',
       categorySlug: 'gums-and-bleeding',
       categoryNameEn: 'Gums & Bleeding',
       categoryNameTa: 'ஈறுகள் & இரத்தக் கசிவு',
       imageSrc: '/images/procedures/deep-cleaning-scaling.jpg',
-      descEn: 'An early sign of gingivitis or hardened tartar accumulation beneath the gumline requiring gentle scaling.',
-      descTa: 'ஈறு வீக்கம் அல்லது ஈறுகளுக்கு அடியில் படிந்துள்ள காரையின் அறிகுறி; இதற்கு ஆழமான சுத்தம் தேவைப்படுகிறது.',
+      descEn: 'Often an early sign of swollen or irritated gums (gum disease) caused by soft plaque and hardened buildup (tartar) sitting along the gumline.',
+      descTa: 'ஈறு விளிம்பில் படிந்துள்ள அழுக்கு மற்றும் கடினமான காரையால் ஏற்படும் ஆரம்பகட்ட ஈறு வீக்கத்தின் அறிகுறியாக இருக்கலாம்.',
+      nextStepEn: 'Next step: Keep brushing gently twice a day rather than avoiding the area, and schedule a professional cleaning checkup.',
+      nextStepTa: 'அடுத்த படி: இரத்தம் வருவதால் துலக்குவதை நிறுத்தாமல் மென்மையாகத் துலக்கி, பல் சுத்தம் செய்ய மருத்துவரைச் சந்திக்கவும்.',
+      urgencyEn: 'Plan a dental cleaning visit',
+      urgencyTa: 'பல் சுத்தம் செய்யும் பரிசோதனைக்குச் செல்லவும்',
     },
     {
-      titleEn: 'Visible Chip or Rough Edge on Enamel',
-      titleTa: 'பல்லில் தெரியும் விரிசல் அல்லது உடைந்த பகுதி',
+      titleEn: 'Chipped Edge or Rough Broken Tooth',
+      titleTa: 'பல்லில் தெரியும் உடைப்பு அல்லது கூர்மையான விளிம்பு',
       categorySlug: 'broken-or-chipped-teeth',
       categoryNameEn: 'Broken or Chipped Teeth',
       categoryNameTa: 'உடைந்த & விரிசல் பற்கள்',
       imageSrc: '/images/categories/broken-or-chipped-teeth.jpg',
-      descEn: 'Can be smoothed, bonded with aesthetic composite resin, or protected with a custom ceramic dental crown.',
-      descTa: 'காஸ்மெட்டிக் பிணைப்பு அல்லது வலுவான செராமிக் பல் தொப்பி மூலம் எளிதில் சீரமைக்க முடியும்.',
+      descEn: 'Small chips can often be smoothed or repaired with tooth-colored bonding, while larger breaks may need a protective cap (dental crown).',
+      descTa: 'சிறிய உடைப்புகளைப் பல்லின் நிறத்திலான அடைப்பு மூலம் சரிசெய்யலாம்; பெரிய உடைப்புகளுக்குப் பல் தொப்பி (கிரவுன்) தேவைப்படலாம்.',
+      nextStepEn: 'Next step: Save any broken tooth piece in clean water or milk if possible, cover sharp edges from rubbing your tongue, and call your dentist.',
+      nextStepTa: 'அடுத்த படி: உடைந்த துண்டு இருந்தால் பாதுகாப்பாக எடுத்துக்கொண்டு, நாக்கை அறுக்காதவாறு பார்த்து விரைவில் மருத்துவரை அணுகவும்.',
+      urgencyEn: 'Soon (Same-day if bleeding or nerve hurts)',
+      urgencyTa: 'விரைவில் (இரத்தம் அல்லது கடுமையான வலி இருந்தால் உடனே)',
     },
     {
-      titleEn: 'Gaps from a Lost or Extracted Tooth',
-      titleTa: 'இழந்த பல்லினால் ஏற்பட்ட இடைவெளி',
+      titleEn: 'Spaces Where an Adult Tooth Is Missing',
+      titleTa: 'பல் விழுந்ததால் அல்லது எடுத்ததால் ஏற்பட்ட இடைவெளி',
       categorySlug: 'missing-teeth',
       categoryNameEn: 'Missing Teeth',
       categoryNameTa: 'இழந்த பற்கள் & இம்ப்ளான்ட்',
       imageSrc: '/images/categories/missing-teeth.jpg',
-      descEn: 'Understanding modern implants, fixed bridges, and how tooth replacement preserves healthy jawbone density.',
-      descTa: 'நவீன டைட்டானியம் இம்ப்ளான்ட் அல்லது பிரிட்ஜ் மூலம் தாடை எலும்பைப் பாதுகாத்து பற்களை நிரப்புதல்.',
+      descEn: 'Leaving a gap open over time can let nearby teeth slowly tilt into the space. Replacement teeth—like implants, bridges, or dentures—help keep chewing comfortable.',
+      descTa: 'இடைவெளியை நீண்ட காலம் நிரப்பாமல் விட்டால் அருகிலுள்ள பற்கள் சாயலாம். இம்ப்ளான்ட், பாலம் அல்லது செயற்கைப் பல் மூலம் மெல்லும் திறனைத் தக்கவைக்கலாம்.',
+      nextStepEn: 'Next step: Ask your dentist which tooth-replacement option suits your jawbone, surrounding teeth, and everyday budget best.',
+      nextStepTa: 'அடுத்த படி: உங்கள் தாடை எலும்பு மற்றும் தேவைக்கு ஏற்ற செயற்கைப் பல் அல்லது இம்ப்ளான்ட் முறை குறித்து மருத்துவரிடம் ஆலோசிக்கவும்.',
+      urgencyEn: 'Routine dental consultation',
+      urgencyTa: 'வழக்கமான பல் மருத்துவ ஆலோசனை',
     },
   ];
 
@@ -83,17 +103,17 @@ export default function SymptomsPage() {
             <div className="lg:col-span-7 space-y-4">
               <Badge variant="mint" className="gap-1.5 text-xs font-semibold liquid-glass-lens">
                 <HeartPulse className="w-3.5 h-3.5 text-[#20B2AA]" />
-                <span>{isTamil ? 'நோயாளி அறிகுறி வழிகாட்டி' : 'Symptom Explorer'}</span>
+                <span>{isTamil ? 'எளிய அறிகுறி வழிகாட்டி' : 'Plain-Language Symptom Guide'}</span>
               </Badge>
 
               <h1 className="text-4xl sm:text-5xl font-black text-[#164B50] tracking-tight">
-                {isTamil ? 'பொதுவான பல் அறிகுறிகள் & வழிகாட்டல்' : 'Common Oral Symptoms'}
+                {isTamil ? 'பொதுவான பல் அறிகுறிகள் & அடுத்த படிகள்' : 'Common Mouth & Tooth Symptoms'}
               </h1>
 
               <p className="text-base sm:text-lg text-[#587477] leading-relaxed max-w-2xl">
                 {isTamil
-                  ? 'பல் வலி, கூச்சம் அல்லது ஈறு இரத்தக்கசிவு போன்ற அன்றாட அறிகுறிகளுக்கான காரணங்களை அறிந்து கொள்ளுங்கள். மருத்துவரிடம் விவாதிக்க வேண்டிய தகவல்கள் இங்கே தொகுக்கப்பட்டுள்ளன.'
-                  : 'Identify everyday dental discomforts, understand what underlying clinical factors might be involved, and learn which visual procedure guides can clarify your options.'}
+                  ? 'பல் வலி, கூச்சம் அல்லது ஈறு இரத்தக் கசிவு ஏன் ஏற்படுகிறது என்பதை எளிய தமிழில் அறிந்து, எப்போது பல் மருத்துவரைப் பார்க்க வேண்டும் என்ற தெளிவைப் பெறுங்கள்.'
+                  : 'Understand everyday mouth discomforts in plain language, see what common issues might cause them, and learn clear next steps for getting checked by a dentist.'}
               </p>
             </div>
 
@@ -124,22 +144,22 @@ export default function SymptomsPage() {
               <div className="lg:col-span-5 space-y-4">
                 <Badge variant="mint" className="gap-1.5 text-xs font-semibold liquid-glass-lens">
                   <Video className="w-3.5 h-3.5 text-[#20B2AA]" />
-                  <span>{isTamil ? 'அவசர சிகிச்சை வழிகாட்டி' : 'Emergency Triage Video'}</span>
+                  <span>{isTamil ? 'எப்போது உடனடி உதவி தேவை?' : 'When to Seek Urgent Care'}</span>
                 </Badge>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#164B50] tracking-tight">
-                  {isTamil ? 'பல் அவசரநிலைகள் vs சாதாரண அசௌகரியம்' : 'Recognizing Dental Emergencies vs. Routine Discomfort'}
+                  {isTamil ? 'பல் அவசரநிலையா அல்லது சாதாரண பிரச்சனையா?' : 'Recognizing Dental Emergencies vs. Routine Discomfort'}
                 </h2>
                 <p className="text-sm sm:text-base text-[#587477] leading-relaxed">
                   {isTamil
-                    ? 'தீவிர பல் வலி, முக வீக்கம் அல்லது பல் உடைந்தால் எப்போது உடனடியாக மருத்துவமனைக்குச் செல்ல வேண்டும் என்பதையும், சாதாரண கூச்சத்தை எவ்வாறு கையாள்வது என்பதையும் விளக்கும் கல்வி வீடியோ.'
-                    : 'Learn how to identify urgent oral symptoms requiring immediate same-day attention—such as acute swelling, trauma, or severe pain—versus routine discomfort manageable through planned clinical visits.'}
+                    ? 'முக வீக்கம், காய்ச்சல், நிற்காத இரத்தம் அல்லது கழன்ற பல் போன்ற அவசர நிலைகளில் எப்போது உடனே மருத்துவ உதவி பெற வேண்டும் என்பதையும், வழக்கமான பல் வலியை எப்படி அணுகுவது என்பதையும் இந்த வீடியோ விளக்குகிறது.'
+                    : 'Learn how to tell urgent dental warning signs—such as spreading facial swelling, fever, heavy bleeding, or a knocked-out tooth—apart from everyday tooth sensitivity that can wait for a scheduled dental visit.'}
                 </p>
                 <div className="p-3 rounded-xl liquid-glass-secondary text-xs text-[#164B50] flex items-center gap-2">
                   <HeartPulse className="w-4 h-4 text-[#20B2AA] shrink-0" />
                   <span>
                     {isTamil
-                      ? 'அங்கீகரிக்கப்பட்ட மருத்துவ வழிகாட்டுதல் வீடியோ விளக்கம்'
-                      : 'Accredited clinical education video on dental triage'}
+                      ? 'நோயாளிகளுக்கான எளிய அவசர வழிகாட்டுதல் வீடியோ'
+                      : 'Patient-friendly emergency vs. routine dental guide'}
                   </span>
                 </div>
               </div>
@@ -188,12 +208,18 @@ export default function SymptomsPage() {
                     </div>
                   </div>
 
-                  <div className="p-6 sm:p-7 pb-3 space-y-2">
+                  <div className="p-6 sm:p-7 pb-3 space-y-2.5">
+                    <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EAF5F8] text-[#164B50] text-[11px] font-bold">
+                      {isTamil ? sym.urgencyTa : sym.urgencyEn}
+                    </div>
                     <h3 className="text-xl font-bold text-[#164B50] group-hover:text-[#247F83] transition-colors">
                       {isTamil ? sym.titleTa : sym.titleEn}
                     </h3>
                     <p className="text-sm text-[#587477] leading-relaxed">
                       {isTamil ? sym.descTa : sym.descEn}
+                    </p>
+                    <p className="text-xs font-semibold text-[#164B50] leading-relaxed pt-1">
+                      {isTamil ? sym.nextStepTa : sym.nextStepEn}
                     </p>
                   </div>
                 </div>
@@ -212,20 +238,32 @@ export default function SymptomsPage() {
           ))}
         </div>
 
-        {/* Clinical Disclaimer Note */}
+        {/* Urgent Red Flags & Clear Educational Notice */}
         <LiquidGlassSurface
           variant="secondary"
           specular={false}
           refractiveRim
-          className="p-5 rounded-2xl border border-white/80"
+          className="p-6 rounded-2xl border border-amber-200/80 bg-amber-50/60 space-y-3"
         >
           <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-[#20B2AA] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#587477] leading-relaxed">
-              {isTamil
-                ? 'அறிகுறி வழிகாட்டி குறிப்பு: இப்பக்கத்திலுள்ள தகவல்கள் கல்வி வழிகாட்டல் மட்டுமே. இது மருத்துவ நோயறிதல் அல்லது சிகிச்சை பரிந்துரை அல்ல. உங்கள் மருத்துவரிடம் நேரடி பரிசோதனை பெறவும்.'
-                : 'Educational Navigation Notice: Symptom Explorer is designed for patient educational orientation and clinical discussion. It does not provide diagnosis, risk scoring, or automated treatment recommendations.'}
-            </p>
+            <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="space-y-1.5">
+              <p className="text-sm font-bold text-amber-950">
+                {isTamil
+                  ? 'எப்போது உடனடியாக அவசர மருத்துவ உதவி பெற வேண்டும்?'
+                  : 'When to Get Urgent Dental or Emergency Medical Care Right Away'}
+              </p>
+              <p className="text-xs text-amber-950/85 leading-relaxed">
+                {isTamil
+                  ? 'முகம் அல்லது கழுத்தில் வீக்கம் பரவுதல், விழுங்க அல்லது சுவாசிக்கச் சிரமம், அதிக காய்ச்சல், 15 நிமிடங்களுக்கு மேலாக நிற்காத இரத்தப்போக்கு அல்லது நிரந்தரப் பல் கழன்று விழுதல் போன்ற நிலைகளில் தாமதிக்காமல் உடனடியாக அவசரப் பல் மருத்துவரை அல்லது மருத்துவமனையை அணுகவும்.'
+                  : 'Go for urgent dental care or a medical emergency room immediately if you have spreading swelling in your face or neck, trouble breathing or swallowing, a fever, bleeding that does not stop with gentle pressure, or an adult tooth knocked out.'}
+              </p>
+              <p className="text-xs text-[#587477] leading-relaxed pt-1">
+                {isTamil
+                  ? 'முக்கிய குறிப்பு: இப்பக்கத்திலுள்ள தகவல்கள் பொதுவான கல்வி வழிகாட்டல் மட்டுமே — இது பல் மருத்துவரின் நேரடி பரிசோதனைக்கோ நோயறிதலுக்கோ மாற்றாகாது.'
+                  : 'Important Notice: DentalVis explains common possibilities for learning only. It cannot diagnose what is causing your symptoms or replace an in-person exam by a qualified dentist.'}
+              </p>
+            </div>
           </div>
         </LiquidGlassSurface>
       </Container>

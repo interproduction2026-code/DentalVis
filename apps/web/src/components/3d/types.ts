@@ -46,6 +46,8 @@ export interface AnatomicalStructure {
   targetType: 'MESH' | 'GROUP';
   labelEn: string;
   labelTa: string;
+  secondaryLabelEn?: string;
+  secondaryLabelTa?: string;
   descriptionEn: string;
   descriptionTa: string;
   layerGroup: ManifestLayerGroupId;
@@ -89,6 +91,7 @@ export interface ModelProvenance {
   sourceUrl?: string;
   clinicalCode?: string;
   jawScope?: string;
+  jawScopeTa?: string;
   phaseCVisualGrade?: string;
   clinicallyApproved?: boolean;
 }

@@ -143,22 +143,22 @@ export function ProcedureAnatomy3D({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[#20B2AA]">
-              {isTamil ? 'ஊடாடும் 3D உடற்கூறியல்' : 'Interactive 3D Anatomy'}
+              {isTamil ? 'தொட்டுப் பார்க்கக்கூடிய 3D மாதிரி' : 'Interactive 3D Tooth & Treatment Guide'}
             </span>
             {config.isModelReady && (
               <Badge variant="outline" className="border-teal-200 bg-teal-50/70 text-[10px] font-bold text-[#145B59]">
                 {isTamil
-                  ? 'கல்வி 3D குறிப்பு • மருத்துவ மதிப்பாய்வில் உள்ளது'
-                  : 'Educational 3D Reference • Pending Clinical Review'}
+                  ? 'நோயாளி கல்வி 3D மாதிரி • மருத்துவ மதிப்பாய்வில் உள்ளது'
+                  : 'Educational 3D Model • Pending Clinical Review'}
               </Badge>
             )}
           </div>
           <h2 className="mt-0.5 text-xl sm:text-2xl font-extrabold text-[#145B59] tracking-tight">
-            {isTamil ? 'சிகிச்சை உடற்கூறியல் பார்வை' : 'Procedure Anatomy Explorer'}
+            {isTamil ? 'பல் மற்றும் சிகிச்சைப் பகுதிகளைப் பாருங்கள்' : 'Explore the Parts of This Treatment'}
           </h2>
-          {!isTamil && config.provenance.jawScope && (
+          {(isTamil ? config.provenance.jawScopeTa : config.provenance.jawScope) && (
             <p className="text-xs text-[#587477] mt-0.5">
-              {config.provenance.jawScope}
+              {isTamil ? config.provenance.jawScopeTa : config.provenance.jawScope}
             </p>
           )}
         </div>

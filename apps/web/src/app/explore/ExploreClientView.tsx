@@ -53,16 +53,16 @@ export default function ExploreClientView({
               <Badge variant="mint" className="gap-1.5 text-xs font-semibold liquid-glass-lens">
                 <Layers className="w-3.5 h-3.5 text-[#20B2AA]" />
                 <span>
-                  {isTamil ? 'பிரிவு வாரியான சிகிச்சை வழிகாட்டிகள்' : 'Category-First Procedure Browser'}
+                  {isTamil ? 'தலைப்பு வாரியான எளிய வழிகாட்டி' : 'Browse by Dental Topic'}
                 </span>
               </Badge>
               <h1 className="text-4xl sm:text-5xl font-black text-[#164B50] tracking-tight">
-                {isTamil ? 'பல் மருத்துவ சிகிச்சை பிரிவுகள்' : 'Explore Procedure Categories'}
+                {isTamil ? 'பல் சிகிச்சைப் பிரிவுகள்' : 'Explore Dental Treatments'}
               </h1>
               <p className="text-base sm:text-lg text-[#587477] leading-relaxed max-w-3xl">
                 {isTamil
-                  ? `${totalProceduresCount} அங்கீகரிக்கப்பட்ட பல் சிகிச்சைகளை எளிதில் கண்டறிய கீழே உள்ள ஒரு மருத்துவப் பிரிவு அல்லது சிகிச்சைத் தேவையைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு பிரிவுக்குள்ளும் தேடல் வசதி உள்ளது.`
-                  : `Select a dental specialty or treatment category below to explore and search across all ${totalProceduresCount} canonical procedure guides without overwhelming lists.`}
+                  ? `${totalProceduresCount} பல் சிகிச்சைகளைப் பற்றிய எளிய வழிகாட்டிகளைப் பார்க்க கீழே உள்ள ஒரு பிரிவைத் தேர்ந்தெடுக்கவும். உள்ளே சென்றதும் சாதாரண வார்த்தைகளில் தேடலாம்.`
+                  : `Pick a topic or care area below to browse easy-to-follow treatment guides and search across all ${totalProceduresCount} dental procedures in everyday words.`}
               </p>
             </div>
 
@@ -85,20 +85,20 @@ export default function ExploreClientView({
                 <h2 className="text-2xl font-bold text-[#164B50]">
                   {activeGrouping === 'specialties'
                     ? isTamil
-                      ? `மருத்துவத் துறைப் பிரிவுகள் (${departments.length})`
-                      : `Clinical Specialty Categories (${departments.length})`
+                      ? `பல் மருத்துவப் பிரிவுகள் (${departments.length})`
+                      : `Dental Care Areas (${departments.length})`
                     : isTamil
-                    ? `சிகிச்சைத் தேவைப் பிரிவுகள் (${categories.length})`
-                    : `Care & Condition Categories (${categories.length})`}
+                    ? `பொதுவான தேவைகள் & கவலைகள் (${categories.length})`
+                    : `Common Needs & Symptoms (${categories.length})`}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#587477] mt-1">
                   {activeGrouping === 'specialties'
                     ? isTamil
-                      ? 'அனைத்து 48 சிகிச்சைகளும் அவற்றின் அங்கீகரிக்கப்பட்ட பல் மருத்துவத் துறைகளின் கீழ் தொகுக்கப்பட்டுள்ளன.'
-                      : 'Choose a clinical specialty card below to view and search its dedicated dental procedures.'
+                      ? 'அனைத்து 48 சிகிச்சைகளும் அவற்றின் துறை வாரியாக எளிதாகப் பார்க்க தொகுக்கப்பட்டுள்ளன.'
+                      : 'Choose a dental area below to view its treatments and search using everyday words.'
                     : isTamil
-                    ? 'உங்கள் பல் தேவை அல்லது அறிகுறிக்கு ஏற்ப சிகிச்சைப் பிரிவைத் தேர்ந்தெடுக்கவும்.'
-                    : 'Browse procedures grouped by common dental concerns, pain, gum care, or smile goals.'}
+                    ? 'உங்கள் பல் தேவை அல்லது வலிக்கு ஏற்ற பிரிவைத் தேர்ந்தெடுக்கவும்.'
+                    : 'Browse treatments grouped by everyday needs like tooth pain, gum care, or fixing teeth.'}
                 </p>
               </div>
 

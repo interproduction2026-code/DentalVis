@@ -1,6 +1,10 @@
 // apps/web/src/components/3d/manifestAdapter.ts
 // Normalizes Phase D JSON manifests into typed Procedure3DConfig objects for the viewer.
 
+import {
+  getPatientFriendlyJawScope,
+  localizePatientAnatomyStructure,
+} from './patientAnatomyLabels';
 import type {
   AnatomicalStructure,
   CameraPresetConfig,
@@ -13,28 +17,28 @@ import type {
 
 const LAYER_LABELS: Record<string, { en: string; ta: string }> = {
   dental_anatomy: {
-    en: 'Teeth & Enamel',
-    ta: 'பற்கள் & எனாமல்',
+    en: 'Natural Teeth & Enamel',
+    ta: 'இயற்கைப் பற்கள் & வெளி அடுக்கு',
   },
   alveolar_bone: {
-    en: 'Alveolar Bone',
-    ta: 'தாடை எலும்பு',
+    en: 'Supporting Jawbone',
+    ta: 'தாங்கும் தாடை எலும்பு',
   },
   periodontium_soft_tissue: {
     en: 'Gums & Soft Tissue',
     ta: 'ஈறுகள் & மென் திசு',
   },
   pulp_neurovascular_pathology: {
-    en: 'Pulp, Nerves & Pathology',
-    ta: 'பல் நரம்பு & பாதிப்பு',
+    en: 'Inner Nerve & Sore Spots',
+    ta: 'உள் நரம்பு & பாதிப்புப் பகுதி',
   },
   restoration_prosthetics: {
-    en: 'Restorations & Crowns',
-    ta: 'சிகிச்சை கட்டமைப்புகள்',
+    en: 'Fillings, Crowns & Implants',
+    ta: 'அடைப்புகள், தொப்பிகள் & இம்ப்ளான்ட்கள்',
   },
   appliances_instruments: {
-    en: 'Appliances & Instruments',
-    ta: 'கருவிகள் & கிளிப்புகள்',
+    en: 'Braces, Trays & Gentle Tools',
+    ta: 'கிளிப்புகள், தட்டுகள் & கருவிகள்',
   },
 };
 
@@ -110,23 +114,33 @@ export function adaptManifestToProcedure3DConfig(
 
   const structures: AnatomicalStructure[] = [...manifest.structures]
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .map((s) => ({
-      id: s.id,
-      order: s.order,
-      highlightTarget: s.highlightTarget,
-      meshName: s.highlightTarget,
-      targetType: s.targetType || 'MESH',
-      labelEn: s.labelEn,
-      labelTa: s.labelTa,
-      descriptionEn: s.descriptionEn,
-      descriptionTa: s.descriptionTa,
-      layerGroup: s.layerGroup,
-      defaultVisible: true,
-      colorHint: LAYER_COLORS[s.layerGroup] || '#20B2AA',
-      targetCentroid: s.targetCentroid,
-      cameraPosition: s.cameraPosition,
-      cameraTarget: s.cameraTarget,
-    }));
+    .map((s) => {
+      const friendly = localizePatientAnatomyStructure(
+        s.labelEn,
+        s.labelTa,
+        manifest.titleEn,
+        manifest.titleTa
+      );
+      return {
+        id: s.id,
+        order: s.order,
+        highlightTarget: s.highlightTarget,
+        meshName: s.highlightTarget,
+        targetType: s.targetType || 'MESH',
+        labelEn: friendly.labelEn,
+        labelTa: friendly.labelTa,
+        secondaryLabelEn: friendly.secondaryLabelEn,
+        secondaryLabelTa: friendly.secondaryLabelTa,
+        descriptionEn: friendly.descriptionEn,
+        descriptionTa: friendly.descriptionTa,
+        layerGroup: s.layerGroup,
+        defaultVisible: true,
+        colorHint: LAYER_COLORS[s.layerGroup] || '#20B2AA',
+        targetCentroid: s.targetCentroid,
+        cameraPosition: s.cameraPosition,
+        cameraTarget: s.cameraTarget,
+      };
+    });
 
   const hotspots: SpatialHotspot[] = structures
     .filter((s) => Array.isArray(s.targetCentroid) && s.targetCentroid.length === 3)
@@ -157,7 +171,8 @@ export function adaptManifestToProcedure3DConfig(
       license: 'Proprietary / Educational Visual Reference',
       sourceUrl: `https://dentalvis.org/procedures/${manifest.procedureSlug}`,
       clinicalCode: manifest.clinicalCode,
-      jawScope: manifest.jawScope,
+      jawScope: getPatientFriendlyJawScope(manifest.jawScope, false) || manifest.jawScope,
+      jawScopeTa: getPatientFriendlyJawScope(manifest.jawScope, true) || undefined,
       phaseCVisualGrade: manifest.status.phaseCVisualGrade,
       clinicallyApproved: Boolean(manifest.status.clinicallyApproved),
     },

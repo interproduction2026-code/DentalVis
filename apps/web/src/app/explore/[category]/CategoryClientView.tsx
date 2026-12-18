@@ -157,8 +157,8 @@ export default function DepartmentOrCategoryClientView(props: DepartmentOrCatego
                 <Info className="w-4 h-4 text-[#20B2AA] shrink-0" />
                 <span>
                   {isTamil
-                    ? 'இப்பிரிவில் உள்ள அனைத்து வழிகாட்டிகளும் மருத்துவ அறிவியலின் அடிப்படையில் எளிமைப்படுத்தப்பட்டவை.'
-                    : 'All procedure guides below explain clinical indications, procedural steps, and patient comfort.'}
+                    ? 'கீழே உள்ள ஒவ்வொரு வழிகாட்டியும் சிகிச்சை ஏன் தேவை, என்ன நடக்கும், பின் எப்படிப் பராமரிப்பது என்பதை எளிதாக விளக்குகிறது.'
+                    : 'Each guide below explains in plain language why a treatment is done, what happens during the visit, and how to care afterward.'}
                 </span>
               </div>
             </div>
@@ -188,24 +188,24 @@ export default function DepartmentOrCategoryClientView(props: DepartmentOrCatego
               <div className="lg:col-span-5 space-y-4">
                 <Badge variant="mint" className="gap-1.5 text-xs font-semibold liquid-glass-lens">
                   <Video className="w-3.5 h-3.5 text-[#20B2AA]" />
-                  <span>{isTamil ? 'அவசர முதலுதவி வீடியோ' : 'Emergency First Aid Video'}</span>
+                  <span>{isTamil ? 'அவசர முதலுதவி வழிகாட்டி' : 'Emergency First-Aid Video'}</span>
                 </Badge>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#164B50] tracking-tight">
                   {isTamil
-                    ? 'பல் அதிர்ச்சி முதலுதவி — எலும்பு முறிவுகள் & கழன்ற பற்கள்'
-                    : 'Dental Trauma First Aid — Fractures and Knocked-Out Teeth'}
+                    ? 'பல் விபத்து முதலுதவி — உடைந்த & கழன்ற பற்கள்'
+                    : 'Dental Injury First Aid — Broken & Knocked-Out Teeth'}
                 </h2>
                 <p className="text-sm sm:text-base text-[#587477] leading-relaxed">
                   {isTamil
-                    ? 'விபத்து அல்லது விளையாட்டின் போது பல் உடைந்துவிட்டால் அல்லது வேரோடு கழன்று விழுந்துவிட்டால் அடுத்த 30 நிமிடங்களுக்குள் செய்ய வேண்டிய முக்கிய முதலுதவி வழிமுறைகளைக் காட்டும் கல்வி வீடியோ.'
-                    : 'Critical first-aid protocols for acute dental trauma: handling avulsed teeth by the crown, proper liquid storage mediums (cold milk or saliva), and emergency stabilization steps.'}
+                    ? 'நிரந்தரப் பல் விழுந்துவிட்டால் அதன் மேல்பகுதியை (வெள்ளைப் பகுதி) மட்டும் பிடிக்கவும்; வேரைத் தொட வேண்டாம். பாலில் அல்லது உங்கள் உமிழ்நீரில் பத்திரப்படுத்தி உடனே பல் மருத்துவரிடம் செல்லுங்கள். குழந்தையின் பால் பல்லைத் திரும்பப் பொருத்த முயற்சிக்காதீர்கள்.'
+                    : 'Clear step-by-step first aid for tooth injuries: pick up a knocked-out adult tooth only by the white chewing crown (never the root), keep it moist in cold milk or saliva, and rush to a dentist right away. Never push a knocked-out baby tooth back into the gums.'}
                 </p>
                 <div className="p-3.5 rounded-2xl liquid-glass-secondary flex items-center gap-2 text-xs text-[#164B50]">
                   <AlertTriangle className="w-4 h-4 text-[#20B2AA] shrink-0" />
                   <span>
                     {isTamil
-                      ? 'அவசர சிகிச்சையில் நேரம் மிக முக்கியமானது — உடனடியாக பல் மருத்துவரை அணுகவும்.'
-                      : 'Time is critical in avulsions: optimal reimplantation window is under 30-60 minutes.'}
+                      ? 'அவசரப் பல் விபத்தில் முதல் 30–60 நிமிடங்கள் மிக முக்கியம் — உடனடியாகப் பல் மருத்துவரிடம் செல்லவும்.'
+                      : 'Act fast: seeing a dentist within 30 to 60 minutes gives a knocked-out adult tooth the best chance of being saved.'}
                   </span>
                 </div>
               </div>
@@ -274,8 +274,8 @@ export default function DepartmentOrCategoryClientView(props: DepartmentOrCatego
                     }}
                     placeholder={
                       isTamil
-                        ? 'இப்பிரிவில் தேடுங்கள்...'
-                        : 'Search within this category...'
+                        ? 'எ.கா: "பல் வலி", "பல் தொப்பி", "உடைந்த பல்"...'
+                        : 'Try "tooth pain", "broken tooth", "false teeth"...'
                     }
                     className="w-full min-h-[42px] pl-10 pr-10 py-2 rounded-xl text-base sm:text-sm liquid-glass-lens bg-white/85 border border-white text-[#164B50] placeholder-[#587477]/70 focus:outline-none focus:ring-2 focus:ring-[#20B2AA] transition-all"
                   />

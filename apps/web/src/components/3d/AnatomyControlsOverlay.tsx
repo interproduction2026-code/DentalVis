@@ -207,6 +207,12 @@ export function AnatomyControlsOverlay({
                 <h4 className="mt-1 text-sm font-extrabold text-[#145B59]">
                   {isTamil ? selectedStruct.labelTa : selectedStruct.labelEn}
                 </h4>
+                {(isTamil ? selectedStruct.secondaryLabelTa : selectedStruct.secondaryLabelEn) && (
+                  <p className="text-[11px] font-medium text-[#587477]">
+                    {isTamil ? 'மருத்துவப் பெயர்: ' : 'Clinical term: '}
+                    {isTamil ? selectedStruct.secondaryLabelTa : selectedStruct.secondaryLabelEn}
+                  </p>
+                )}
               </div>
               <button
                 type="button"

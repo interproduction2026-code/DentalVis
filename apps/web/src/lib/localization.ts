@@ -7,7 +7,6 @@ import { CANONICAL_DEPARTMENTS } from '@dentalvis/common';
  */
 export function formatTamilDisplayText(text: string): string {
   if (!text) return text;
-  // Remove trailing ASCII-only parentheticals e.g. " (Preventive)", " (TMJ)", " (Sleep Dentistry)"
   return text.replace(/\s*\([A-Za-z0-9\s,&/+.-]+\)\s*$/u, '').trim();
 }
 
@@ -35,7 +34,9 @@ export function getLocalizedDepartmentName(
     return fallbackEn || departmentKeyOrNameEn || '';
   }
   if (departmentKeyOrNameEn) {
-    const byKey = DEPARTMENT_NAME_TA_BY_CODE[departmentKeyOrNameEn.toLowerCase()] ?? DEPARTMENT_NAME_TA_BY_CODE[departmentKeyOrNameEn];
+    const byKey =
+      DEPARTMENT_NAME_TA_BY_CODE[departmentKeyOrNameEn.toLowerCase()] ??
+      DEPARTMENT_NAME_TA_BY_CODE[departmentKeyOrNameEn];
     if (byKey) return byKey;
 
     const byEn = DEPARTMENT_NAME_TA_BY_EN[departmentKeyOrNameEn.toLowerCase()];
@@ -51,52 +52,47 @@ export function getLocalizedDepartmentName(
 }
 
 const ANESTHESIA_TYPE_TA_MAP: Record<string, string> = {
-  'Local Anesthesia': 'உள்ளூர் மயக்க மருந்து',
-  'Topical or Local Numbing': 'மேற்பூச்சு அல்லது உள்ளூர் மரத்துப்போகச் செய்தல்',
-  'Local Anesthesia with Sedation Options': 'உள்ளூர் மயக்க மருந்து (தேவைக்கேற்ப அமைதிப்படுத்தும் வசதியுடன்)',
-  'Localized Numbing as Needed': 'தேவைக்கேற்ப உள்ளூர் மரத்துப்போகச் செய்தல்',
-  'Non-Invasive / Topical Polish': 'ஊசியற்றது / மேற்பரப்பு மெருகூட்டல்',
-  'Profound Local Anesthesia': 'ஆழமான உள்ளூர் மயக்க மருந்து',
-  'Profound Local Numbing with Sedation Options': 'ஆழமான உள்ளூர் மயக்க மருந்து (அமைதிப்படுத்தும் வசதியுடன்)',
-  'Non-Invasive / Painless Placement': 'ஊசியற்றது / வலியற்ற பொருத்தம்',
-  'Gingival Barrier Protection / Non-Invasive': 'ஈறு பாதுகாப்பு / ஊசியற்ற சிகிச்சை',
-  'Non-Invasive / Completely Painless': 'ஊசியற்றது / முற்றிலும் வலியற்றது',
-  'Non-Invasive / Topical Application': 'ஊசியற்றது / மேற்பூச்சு சிகிச்சை',
-  'Non-Invasive / Impression Based': 'ஊசியற்றது / பல் அச்சு முறை',
-  'Non-Invasive / Comfortable Impression': 'ஊசியற்றது / சௌகரியமான பல் அச்சு',
-  'Non-Invasive / Rare Numbing Required': 'ஊசியற்றது / அரிதாகவே மரத்துப்போகச் செய்தல்',
-  'Profound Local Anesthesia with Vasoconstrictor': 'ஆழமான உள்ளூர் மயக்க மருந்து',
-  'Non-Invasive / Pain-Free (Non-Vital Tooth)': 'ஊசியற்றது / வலியற்ற சிகிச்சை',
-  'Local Anesthesia or Topical Numbing': 'உள்ளூர் மயக்க மருந்து அல்லது மேற்பூச்சு மரத்துப்போகச் செய்தல்',
-  'Local Anesthesia with Optional Oral/IV Sedation': 'உள்ளூர் மயக்க மருந்து (விருப்பமான வாய் அல்லது நரம்பு வழி அமைதியூட்டலுடன்)',
-  'Local Anesthesia with Optional Sedation': 'உள்ளூர் மயக்க மருந்து (விருப்பமான அமைதியூட்டலுடன்)',
-  'Local Anesthesia (Targeted Ring / Nerve Block)': 'உள்ளூர் மயக்க மருந்து (குறிப்பிட்ட நரம்புத் தடுப்பு)',
-  'Local Anesthesia (Prosthetic Phase: Painless)': 'உள்ளூர் மயக்க மருந்து (செயற்கைப் பல் கட்டம்: வலியற்றது)',
-  'Local Anesthesia with Conscious Sedation': 'உள்ளூர் மயக்க மருந்து மற்றும் விழிப்புணர்வு அமைதியூட்டல்',
-  'Non-Invasive / Tooth Preparation': 'அறுவையற்றது / மென்மையான பல் தயாரிப்பு',
-  'Local Anesthesia as Required': 'தேவைக்கேற்ப உள்ளூர் மயக்க மருந்து',
-  'Non-Invasive / Digital Scanning': 'ஊசியற்றது / டிஜிட்டல் ஸ்கேனிங்',
-  'Non-Invasive / Band Fitting': 'ஊசியற்றது / வளையப் பொருத்தம்',
-  'Non-Invasive / Fitting or Bonding': 'ஊசியற்றது / பொருத்தம் அல்லது பிணைப்பு',
-  'Local Infiltration (as indicated) / Enamel Conditioning': 'தேவைக்கேற்ப உள்ளூர் மரத்துப்போகச் செய்தல் / எனாமல் தயாரிப்பு',
-  'Local Infiltration / Topical Anesthesia': 'உள்ளூர் ஊடுருவல் / மேற்பூச்சு மயக்க மருந்து',
-  'Local Infiltration / Regional Block': 'உள்ளூர் ஊடுருவல் / மண்டல நரம்புத் தடுப்பு',
-  'Local Infiltration (as indicated) / Topical Anesthesia': 'தேவைக்கேற்ப உள்ளூர் ஊடுருவல் / மேற்பூச்சு மயக்க மருந்து',
-  'Non-Invasive / Local Infiltration (if sensitive)': 'அறுவையற்றது / கூச்சம் இருப்பின் உள்ளூர் மரத்துப்போகச் செய்தல்',
-  'Inhalation Anxiolysis / Nitrous Oxide & Oxygen': 'சுவாச வழி அமைதியூட்டல் / நைட்ரஸ் ஆக்சைடு & ஆக்சிஜன்',
-  'Oral Sedative Anxiolysis + Local Anesthesia': 'வாய் வழி அமைதி மருந்து + உள்ளூர் மயக்க மருந்து',
-  'Specialist-Administered Intravenous Sedation + Local Anesthesia': 'நிபுணர் வழங்கும் நரம்பு வழி அமைதியூட்டல் + உள்ளூர் மயக்க மருந்து',
-  'Topical Mucosal Anesthesia / Protective Barrier Paste': 'வாய் சவ்வு மேற்பூச்சு மயக்க மருந்து / பாதுகாப்புப் பூச்சு',
+  'Local numbing medicine around the tooth': 'பல்லின் சுற்றிலும் உள்ளூர் மயக்க மருந்து',
+  'Local numbing medicine as needed': 'தேவைக்கேற்ப உள்ளூர் மயக்க மருந்து',
+  'Numbing gel or local numbing medicine': 'மரத்துப்போகும் ஜெல் அல்லது உள்ளூர் மயக்க மருந்து',
+  'Local numbing medicine (relaxation options available)': 'உள்ளூர் மயக்க மருந்து (அமைதியூட்டும் வசதியுடன்)',
+  'Local numbing medicine when needed': 'தேவைப்படும்போது உள்ளூர் மயக்க மருந்து',
+  'No numbing usually needed': 'வழக்கமாக மயக்க மருந்து தேவையில்லை',
+  'No numbing needed (surface coating)': 'மயக்க மருந்து தேவையில்லை (மேற்பரப்பு பூச்சு)',
+  'No numbing needed (quick painted gel or varnish)': 'மயக்க மருந்து தேவையில்லை (விரைவு கனிமப் பூச்சு)',
+  'No numbing needed (custom mold or scan)': 'மயக்க மருந்து தேவையில்லை (அளவீடு மட்டும்)',
+  'No numbing needed (simple dental scan or mold)': 'மயக்க மருந்து தேவையில்லை (எளிய அளவீடு)',
+  'Local numbing medicine': 'உள்ளூர் மயக்க மருந்து',
+  'Often no numbing needed': 'பெரும்பாலும் மயக்க மருந்து தேவையில்லை',
+  'Often no numbing needed (tooth already has a root canal)': 'பெரும்பாலும் தேவையில்லை (நரம்பு ஏற்கனவே இல்லாததால்)',
+  'Local numbing medicine around the gum and root': 'ஈறு மற்றும் வேரைச் சுற்றி உள்ளூர் மயக்க மருந்து',
+  'Local numbing medicine (calming options available)': 'உள்ளூர் மயக்க மருந்து (அமைதிப்படுத்தும் வசதியுடன்)',
+  'Targeted local numbing medicine': 'பாதிக்கப்பட்ட பகுதிக்கு உள்ளூர் மயக்க மருந்து',
+  'Local numbing medicine (finishing fit needs little to no numbing)': 'உள்ளூர் மயக்க மருந்து (இறுதிப் பொருத்தத்திற்குத் தேவையில்லை)',
+  'Local numbing medicine with calming sedation options': 'உள்ளூர் மயக்க மருந்து மற்றும் அமைதியூட்டல்',
+  'No numbing needed (comfortable molds and try-ins)': 'மயக்க மருந்து தேவையில்லை (பல் அச்சு மட்டும்)',
+  'Local numbing medicine during repair steps': 'சீரமைப்புப் படிகளில் உள்ளூர் மயக்க மருந்து',
+  'No numbing needed for putting brackets on': 'கிளிப் ஒட்டுவதற்கு மயக்க மருந்து தேவையில்லை',
+  'No numbing needed (digital 3D scan)': 'மயக்க மருந்து தேவையில்லை (டிஜிட்டல் ஸ்கேன்)',
+  'No numbing needed': 'மயக்க மருந்து தேவையில்லை',
+  'Gentle numbing gel and local numbing medicine': 'மென்மையான ஜெல் மற்றும் உள்ளூர் மயக்க மருந்து',
+  'Local numbing medicine when fixing decay': 'சொத்தை சுத்தம் செய்யும்போது உள்ளூர் மயக்க மருந்து',
+  'No numbing needed (protective gum barrier applied)': 'மயக்க மருந்து தேவையில்லை (ஈறு பாதுகாப்பு தடுப்புடன்)',
+  'Often no numbing needed (local numbing if tooth is sensitive)': 'வழக்கமாகத் தேவையில்லை (கூச்சம் இருந்தால் உள்ளூர் மயக்க மருந்து)',
+  'Light laughing gas (nitrous oxide and oxygen) through a soft nose mask': 'மூக்கு முகமூடி வழியே சிரிப்பு வாயு (நைட்ரஸ் ஆக்சைடு & ஆக்சிஜன்)',
+  'Calming tablet taken by mouth plus local numbing medicine': 'அமைதியூட்டும் மாத்திரை மற்றும் உள்ளூர் மயக்க மருந்து',
+  'Calming medicine through a tiny arm vein plus local numbing medicine': 'நரம்பு வழி அமைதியூட்டல் மற்றும் உள்ளூர் மயக்க மருந்து',
+  'Soothing numbing gel or protective mouth paste': 'ஆற்றும் ஜெல் அல்லது பாதுகாப்பு மருந்து பேஸ்ட்',
 };
 
 /**
- * Returns strict English or Tamil anesthesia label for procedure quick facts and detail views.
+ * Returns strict English or Tamil comfort / numbing label without clinical jargon.
  */
 export function getLocalizedAnesthesiaType(
   anesthesiaType: string | null | undefined,
   isTamil: boolean
 ): string {
-  const value = anesthesiaType || 'Standard Local Comfort Care';
+  const value = anesthesiaType || 'Comfort care tailored to your tooth';
   if (!isTamil) return value;
-  return ANESTHESIA_TYPE_TA_MAP[value] ?? (anesthesiaType || 'தேவைக்கேற்ப உள்ளூர் மயக்க மருந்து');
+  return ANESTHESIA_TYPE_TA_MAP[value] ?? 'தேவைக்கேற்ப உள்ளூர் மயக்க மருந்து / வசதி';
 }

@@ -69,8 +69,8 @@ export default function WelcomePage() {
 
             <p className="text-sm sm:text-base text-[#587477] leading-relaxed max-w-xl font-normal">
               {isTamil
-                ? 'டென்டல்விஸ் மூலம் பல் சிகிச்சை முறைகள், வாய் உடற்கூறியல் மற்றும் சிகிச்சை வழிகாட்டல்களை அச்சமின்றி, எளிய காட்சிப் பதிவுகள் மூலம் அறிந்து கொள்ளலாம்.'
-                : 'DentalVis demystifies dental procedures, oral health information, and dental anatomy through rich, accessible visual guides. No medical jargon, no intimidation—just genuine clarity before your appointment.'}
+                ? 'டென்டல்விஸ் மூலம் பல் சிகிச்சைகள், பற்களின் அமைப்பு மற்றும் வாய் ஆரோக்கியத்தைக் கடினமான மருத்துவச் சொற்கள் இன்றி, எளிய காட்சி வழிகாட்டிகள் மூலம் புரிந்துகொள்ளலாம்.'
+                : 'DentalVis explains dental treatments, everyday symptoms, and tooth anatomy through clear, patient-friendly visual guides. No confusing medical jargon—just genuine peace of mind before your dental visit.'}
             </p>
 
             {/* Primary Get Started Action */}

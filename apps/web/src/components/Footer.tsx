@@ -60,7 +60,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/explore/gums-and-bleeding" className="hover:text-[#247F83] transition-colors font-medium">
-                  {isTamil ? 'ஈறுகள் & இரத்தக் கசிவு' : 'Gums & Periodontal Care'}
+                  {isTamil ? 'ஈறுகள் & இரத்தக் கசிவு' : 'Gums & Bleeding'}
                 </Link>
               </li>
             </ul>

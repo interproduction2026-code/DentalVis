@@ -24,12 +24,12 @@ interface PopularSpecialtyConfig {
 }
 
 const POPULAR_SPECIALTIES: PopularSpecialtyConfig[] = [
-  { code: 'REST', shortTitleEn: 'Restorative Dentistry', shortTitleTa: 'பல் மறுசீரமைப்பு' },
-  { code: 'ORTH', shortTitleEn: 'Orthodontics', shortTitleTa: 'பல் சீரமைப்பு' },
-  { code: 'OMFS', shortTitleEn: 'Oral Surgery', shortTitleTa: 'வாய் அறுவை சிகிச்சை' },
-  { code: 'PERIO', shortTitleEn: 'Periodontics', shortTitleTa: 'ஈறு சிகிச்சை' },
-  { code: 'ENDO', shortTitleEn: 'Endodontics', shortTitleTa: 'வேர் கால்வாய்' },
-  { code: 'PROS', shortTitleEn: 'Prosthodontics', shortTitleTa: 'செயற்கைப் பல்' },
+  { code: 'REST', shortTitleEn: 'Tooth Repair & Fillings', shortTitleTa: 'பல் அடைப்பு & சீரமைப்பு' },
+  { code: 'ORTH', shortTitleEn: 'Braces & Alignment', shortTitleTa: 'பல் சீரமைப்பு & கிளிப்' },
+  { code: 'OMFS', shortTitleEn: 'Tooth Removal & Oral Surgery', shortTitleTa: 'பல் எடுத்தல் & அறுவை சிகிச்சை' },
+  { code: 'PERIO', shortTitleEn: 'Gum Health & Cleaning', shortTitleTa: 'ஈறு பராமரிப்பு & சுத்தம்' },
+  { code: 'ENDO', shortTitleEn: 'Root Canal Care', shortTitleTa: 'வேர் சிகிச்சை' },
+  { code: 'PROS', shortTitleEn: 'Crowns, Bridges & Dentures', shortTitleTa: 'பல் தொப்பி & செயற்கைப் பல்' },
 ];
 
 interface FeaturedProcedureConfig {
@@ -43,20 +43,20 @@ const FEATURED_LEARNING_CONFIG: FeaturedProcedureConfig[] = [
   {
     slug: 'root-canal-treatment',
     imageSrc: '/images/dashboard/featured-root-canal.jpg',
-    subtitleEn: 'Learn the step-by-step process',
-    subtitleTa: 'படிப்படியான சிகிச்சை முறையை அறியுங்கள்',
+    subtitleEn: 'Clearing tooth infection to help save your tooth',
+    subtitleTa: 'தொற்றை நீக்கிப் பல்லைக் காப்பாற்றும் படிப்படியான முறை',
   },
   {
     slug: 'dental-crowns',
     imageSrc: '/images/dashboard/featured-dental-crowns.jpg',
-    subtitleEn: 'Restore strength & aesthetics',
-    subtitleTa: 'வலிமை & இயற்கை தோற்றத்தை மீட்டெடுக்க',
+    subtitleEn: 'Protective caps that rebuild weak teeth',
+    subtitleTa: 'பலவீனமான பல்லுக்கு வலிமை தரும் பல் தொப்பி',
   },
   {
     slug: 'single-dental-implant',
     imageSrc: '/images/dashboard/featured-dental-implants.jpg',
-    subtitleEn: 'A lasting solution',
-    subtitleTa: 'நிரந்தரமான நவீன தீர்வு',
+    subtitleEn: 'Replacing a missing tooth from root to crown',
+    subtitleTa: 'இழந்த பல்லுக்குப் பதிலாக வேர் மற்றும் பல் பொருத்தும் முறை',
   },
 ];
 
@@ -121,24 +121,24 @@ export default function MainHomePage() {
     {
       href: '/explore',
       imageSrc: '/images/dashboard/quick-procedures.svg',
-      badgeEn: 'Procedures Hub',
+      badgeEn: 'Treatments & Care',
       badgeTa: 'சிகிச்சைகள்',
       titleEn: 'Explore Procedures',
       titleTa: 'சிகிச்சைகளை ஆராயுங்கள்',
-      descEn: 'Discover detailed visual guides, timelines, and step-by-step explanations across all 48 dental treatments.',
-      descTa: '48 பல் மருத்துவ சிகிச்சைகள் பற்றிய விரிவான காட்சி வழிகாட்டிகள் மற்றும் சிகிச்சை முறைகளைக் காண்க.',
+      descEn: 'Browse clear visual guides, usual visit times, and plain-language steps across all 48 dental treatments.',
+      descTa: '48 பல் சிகிச்சைகளின் எளிய விளக்கங்கள், நேரம் மற்றும் படிப்படியான விவரங்களைப் பாருங்கள்.',
       ctaEn: 'Browse Procedures',
       ctaTa: 'சிகிச்சைகளை காண்க',
     },
     {
       href: '/symptoms',
       imageSrc: '/images/dashboard/quick-symptoms.svg',
-      badgeEn: 'Symptom Explorer',
+      badgeEn: 'Symptom Guide',
       badgeTa: 'அறிகுறிகள்',
       titleEn: 'Symptoms & Conditions',
       titleTa: 'அறிகுறிகள் & நிலைகள்',
-      descEn: 'Understand everyday oral discomforts, sensitivity, or gum changes and explore related educational guides.',
-      descTa: 'பல் வலி, கூச்சம் மற்றும் ஈறு அறிகுறிகளின் காரணங்களைப் புரிந்துகொண்டு தொடர்புடைய வழிகாட்டிகளை அறிக.',
+      descEn: 'Understand common issues like toothache, cold sensitivity, or bleeding gums and learn what to ask your dentist.',
+      descTa: 'பல் வலி, கூச்சம் அல்லது ஈறு இரத்தக் கசிவு போன்றவற்றின் காரணங்களையும் அடுத்த படிகளையும் அறிந்து கொள்ளுங்கள்.',
       ctaEn: 'Explore Symptoms',
       ctaTa: 'அறிகுறிகளை காண்க',
     },
@@ -172,7 +172,7 @@ export default function MainHomePage() {
             <div className="relative z-10 p-7 sm:p-11 lg:px-14 lg:py-12 max-w-2xl space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/18 backdrop-blur-md border border-white/35 text-[#EAF5F8] text-xs font-bold tracking-wide shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#A4E6D5]" />
-                <span>{isTamil ? 'நோயாளி கல்வி தளம்' : 'Patient Visual Education Dashboard'}</span>
+                <span>{isTamil ? 'நோயாளிகளுக்கான எளிய காட்சி வழிகாட்டி' : 'Plain-Language Patient Education'}</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white tracking-tight leading-tight drop-shadow-xs">
@@ -181,12 +181,12 @@ export default function MainHomePage() {
 
               <div className="space-y-1.5">
                 <p className="text-lg sm:text-xl font-bold text-[#E6F8F6] tracking-tight">
-                  {isTamil ? 'ஆராயுங்கள். கற்றுக்கொள்ளுங்கள். புரிந்துகொள்ளுங்கள்.' : 'Explore. Learn. Understand.'}
+                  {isTamil ? 'பாருங்கள். அறியுங்கள். நம்பிக்கையுடன் தயாராகுங்கள்.' : 'Explore. Learn. Understand.'}
                 </p>
                 <p className="text-sm sm:text-base text-[#DCEAEC]/95 leading-relaxed max-w-lg font-normal">
                   {isTamil
-                    ? 'பல் சிகிச்சைகள், உடற்கூறியல் மற்றும் வாய் ஆரோக்கியத்திற்கான உங்கள் முழுமையான வழிகாட்டி.'
-                    : 'Your comprehensive guide to dental procedures, anatomy and oral health.'}
+                    ? 'பல் சிகிச்சைகள், பற்களின் அமைப்பு மற்றும் வாய் ஆரோக்கியத்தைக் கடினமான மருத்துவச் சொற்கள் இன்றி எளிதாக அறிய உதவும் வழிகாட்டி.'
+                    : 'Your everyday guide to understanding dental care, tooth anatomy, and what happens at the dentist—explained without confusing medical jargon.'}
                 </p>
               </div>
 
@@ -217,7 +217,11 @@ export default function MainHomePage() {
                         setDropdownOpen(false);
                       }
                     }}
-                    placeholder={isTamil ? 'சிகிச்சைகளைத் தேடுங்கள்...' : 'Search procedures...'}
+                    placeholder={
+                      isTamil
+                        ? 'தேடுக: "பல் வலி", "பல் தொப்பி", "உடைந்த பல்"...'
+                        : 'Search e.g. "tooth pain", "broken tooth", "braces"...'
+                    }
                     className="flex-1 min-w-0 bg-transparent text-[#164B50] placeholder-[#587477]/80 text-base sm:text-sm font-medium focus:outline-none py-2"
                   />
                   {heroQuery && (
@@ -306,8 +310,8 @@ export default function MainHomePage() {
                         </p>
                         <p className="text-xs text-[#587477]">
                           {isTamil
-                            ? 'வேர் கால்வாய், கிரவுன், இம்ப்ளான்ட் அல்லது பல் சுத்தம் எனத் தேடிப் பாருங்கள்.'
-                            : 'Try searching Root Canal, Implant, Braces, or Wisdom Tooth.'}
+                            ? '“பல் வலி”, “உடைந்த பல்”, “பல் தொப்பி”, “செயற்கை பல்” அல்லது “ஈறு இரத்தம்” எனத் தேடிப் பாருங்கள்.'
+                            : 'Try searching "tooth pain", "broken tooth", "false teeth", "braces", or "bleeding gums".'}
                         </p>
                       </div>
                     )}
@@ -373,12 +377,12 @@ export default function MainHomePage() {
                 id="dashboard-specialties-heading"
                 className="text-xl sm:text-2xl font-extrabold text-[#164B50] tracking-tight"
               >
-                {isTamil ? 'பிரபலமான பல் மருத்துவப் பிரிவுகள்' : 'Popular Specialties'}
+                {isTamil ? 'பொதுவான பல் மருத்துவப் பிரிவுகள்' : 'Explore by Dental Care Area'}
               </h2>
               <p className="text-xs sm:text-sm text-[#587477] mt-0.5">
                 {isTamil
-                  ? 'சிகிச்சை வழிகாட்டிகளில் துறை வாரியாக விரைவாக வடிகட்ட தேர்ந்தெடுக்கவும்.'
-                  : 'Jump directly to procedures filtered by specialty within our complete library.'}
+                  ? 'உங்களுக்குத் தேவையான பல் பராமரிப்புப் பிரிவைத் தேர்ந்தெடுத்து எளிய வழிகாட்டிகளைப் பாருங்கள்.'
+                  : 'Choose an area of dental care to open easy-to-read guides grouped by topic.'}
               </p>
             </div>
             <Link
@@ -423,12 +427,12 @@ export default function MainHomePage() {
                 id="dashboard-featured-heading"
                 className="text-xl sm:text-2xl font-extrabold text-[#164B50] tracking-tight"
               >
-                {isTamil ? 'சிறப்பு கற்றல் வழிகாட்டிகள்' : 'Featured Procedures & Video Guides'}
+                {isTamil ? 'சிறப்பு சிகிச்சை வழிகாட்டிகள் & வீடியோக்கள்' : 'Featured Treatment Guides & Videos'}
               </h2>
               <p className="text-xs sm:text-sm text-[#587477] mt-0.5">
                 {isTamil
-                  ? 'உடற்கூறியல் வரைபடங்கள் மற்றும் சான்றளிக்கப்பட்ட கல்வி வீடியோக்களுடன் கூடிய வழிகாட்டிகள்.'
-                  : 'Curated visual guides featuring anatomical cross-sections and clinical educational videos.'}
+                  ? 'படிகள், 3D மாதிரிகள் மற்றும் எளிய விளக்க வீடியோக்களுடன் கூடிய முக்கிய வழிகாட்டிகள்.'
+                  : 'Start with step-by-step visual guides, interactive 3D tooth models, and helpful videos.'}
               </p>
             </div>
             <Link
@@ -526,8 +530,8 @@ export default function MainHomePage() {
                   </h2>
                   <p className="text-xs sm:text-sm text-[#587477]">
                     {isTamil
-                      ? 'எங்கள் முழுமையான சிகிச்சை வழிகாட்டிகள் மற்றும் அறிகுறி விளக்கங்களைப் பாருங்கள்.'
-                      : 'Dive deeper into our complete collection of procedures, anatomy models, and symptom guides.'}
+                      ? '48 பல் சிகிச்சை வழிகாட்டிகள், 3D பல் மாதிரிகள் மற்றும் பொதுவான அறிகுறி விளக்கங்களைப் பாருங்கள்.'
+                      : 'Explore our complete collection of 48 treatment guides, 3D tooth views, and symptom explanations.'}
                   </p>
                 </div>
               </div>
