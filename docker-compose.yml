@@ -1,0 +1,28 @@
+# DentalVis Local Development Infrastructure
+# PostgreSQL 16 Isolated Development Service
+# Architecture Baseline v1.9.1 — Phase A2.1 Provisioning
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dentalvis-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dentalvis_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dentalvis_password}
+      POSTGRES_DB: ${POSTGRES_DB:-dentalvis_dev}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - dentalvis_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dentalvis_user} -d ${POSTGRES_DB:-dentalvis_dev}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  dentalvis_postgres_data:
+    name: dentalvis_postgres_dev_data
